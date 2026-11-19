@@ -827,3 +827,22 @@ footer .social a:hover {
     font-weight: 500;
     cursor: default;
 }
+
+/* Direct-email fallback beneath the contact form */
+.contact-direct {
+    font-size: 0.9rem;
+    color: var(--gray);
+    text-align: center;
+}
+
+.contact-direct a,
+.contact-info .info-item a {
+    color: var(--primary);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.contact-direct a:hover,
+.contact-info .info-item a:hover {
+    text-decoration: underline;
+}
