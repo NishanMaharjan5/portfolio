@@ -6,7 +6,7 @@ const portfolioItems = [
         title: "FutStats \u2014 Computer-Vision Futsal Analytics",
         categories: ["ai"],
         icon: "fas fa-futbol",
-        description: "Upload a raw futsal match video, get back a tactical dashboard: possession splits, positional heatmaps, pass networks and an annotated tracked-player video. Detection is a YOLOv8 model I trained on a dataset I built myself \u2014 498 hand-labeled frames, 3,738 annotations \u2014 reaching mAP@50 of 92%. ByteTrack maintains player identity across frames. 2nd runner-up, [EVENT NAME].",
+        description: "Upload a raw futsal match video, get back a tactical dashboard: possession splits, positional heatmaps, pass networks and an annotated tracked-player video. Detection is a YOLOv8 model I trained on a dataset I built myself \u2014 498 hand-labeled frames, 3,738 annotations \u2014 reaching mAP@50 of 92%. ByteTrack maintains player identity across frames. 2nd runner-up, IIMS x Perception International Hackathon.",
         stack: "Python \u00b7 YOLOv8 \u00b7 ByteTrack \u00b7 OpenCV \u00b7 scikit-learn \u00b7 FastAPI \u00b7 ffmpeg",
         repo: "https://github.com/NishanMaharjan5/Futstats"
     },
@@ -26,8 +26,7 @@ const portfolioItems = [
         icon: "fas fa-receipt",
         description: "Photograph a receipt and get a parsed, categorised expense. A two-stage OCR pipeline (OpenCV preprocessing, then EasyOCR extraction, then rule-based parsing) scores its own confidence and flags extractions it doesn't trust. Adds budget-vs-actual tracking, a trip-budget tracker, and a Plotly analytics dashboard with spending-pace projection.",
         stack: "FastAPI \u00b7 MongoDB \u00b7 React 19 \u00b7 EasyOCR \u00b7 OpenCV \u00b7 PyTorch \u00b7 Docker",
-        repo: null,
-        repoNote: "[UPDATE AFTER RENAMING Capstone-Project]"
+        repo: "https://github.com/NishanMaharjan5/Smart-Receipt-Analyzer"
     },
     {
         id: 4,
