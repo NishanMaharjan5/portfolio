@@ -755,3 +755,75 @@ footer .social a:hover {
         height: auto;
     }
 }
+/* ===== PROJECT CARD DETAILS ===== */
+/* Projects have no screenshots yet, so the card header uses a Font Awesome
+   icon on the site's primary colour instead of an unrelated stock photo. */
+.portfolio-img {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+}
+
+.portfolio-img i {
+    font-size: 4rem;
+    color: var(--light);
+    opacity: 0.9;
+    transition: var(--transition);
+}
+
+.portfolio-item:hover .portfolio-img i {
+    transform: scale(1.1);
+}
+
+.portfolio-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.portfolio-tag {
+    display: inline-block;
+    background: rgba(153, 0, 0, 0.1);
+    color: var(--primary);
+    padding: 4px 12px;
+    border-radius: 25px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    border: 1px solid rgba(153, 0, 0, 0.3);
+}
+
+.portfolio-stack {
+    margin-top: 15px;
+    font-size: 0.8rem !important;
+    color: var(--gray);
+    font-style: italic;
+    line-height: 1.5;
+}
+
+.portfolio-repo {
+    display: inline-block;
+    margin-top: 15px;
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: var(--transition);
+}
+
+.portfolio-repo:hover {
+    color: var(--primary-light);
+    transform: translateX(3px);
+}
+
+.portfolio-repo i {
+    margin-right: 6px;
+}
+
+.portfolio-repo.pending {
+    color: var(--warning);
+    font-style: italic;
+    font-weight: 500;
+    cursor: default;
+}

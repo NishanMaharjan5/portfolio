@@ -1,50 +1,51 @@
 // Portfolio Data
+// `categories` drives the filter tabs (all / ai / web / data); a project can carry more than one.
 const portfolioItems = [
     {
         id: 1,
-        title: "Quote Generator App",
-        category: "web",
-        description: "Responsive app with dark/light mode and category selection",
-        image: "https://images.unsplash.com/photo-1551650975-87deedd944c3?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60",
-        demoLink: "https://nishanmaharjan5.github.io/Qoute-Generator/"
+        title: "FutStats \u2014 Computer-Vision Futsal Analytics",
+        categories: ["ai"],
+        icon: "fas fa-futbol",
+        description: "Upload a raw futsal match video, get back a tactical dashboard: possession splits, positional heatmaps, pass networks and an annotated tracked-player video. Detection is a YOLOv8 model I trained on a dataset I built myself \u2014 498 hand-labeled frames, 3,738 annotations \u2014 reaching mAP@50 of 92%. ByteTrack maintains player identity across frames. 2nd runner-up, [EVENT NAME].",
+        stack: "Python \u00b7 YOLOv8 \u00b7 ByteTrack \u00b7 OpenCV \u00b7 scikit-learn \u00b7 FastAPI \u00b7 ffmpeg",
+        repo: "https://github.com/NishanMaharjan5/Futstats"
     },
     {
         id: 2,
-        title: "Data Analysis Dashboard",
-        category: "data",
-        description: "EDA on datasets using Python, Pandas, and NumPy",
-        image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60"
+        title: "Automated Assignment Grading & Feedback System",
+        categories: ["ai", "web"],
+        icon: "fas fa-graduation-cap",
+        description: "Teachers write a rubric; a fine-tuned DistilBERT model proposes a score for each criterion and a teacher approves or overrides it before any student sees a grade. Scores QWK 0.841 on the public ASAP-AES benchmark \u2014 statistically indistinguishable from a second human rater \u2014 against 0.765 for a Sentence-BERT + Ridge baseline. Python code submissions are executed inside an OS-level sandbox with no file or network access.",
+        stack: "PyTorch \u00b7 Hugging Face Transformers \u00b7 Flask \u00b7 PostgreSQL \u00b7 React (Vite)",
+        repo: "https://github.com/NishanMaharjan5/grading-system"
     },
     {
         id: 3,
-        title: "UI/UX Prototypes",
-        category: "design",
-        description: "Multiple design prototypes created with Figma",
-        image: "https://images.unsplash.com/photo-1558655146-364adaf1fcc9?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60"
+        title: "Receipt OCR Expense Tracker",
+        categories: ["web", "ai"],
+        icon: "fas fa-receipt",
+        description: "Photograph a receipt and get a parsed, categorised expense. A two-stage OCR pipeline (OpenCV preprocessing, then EasyOCR extraction, then rule-based parsing) scores its own confidence and flags extractions it doesn't trust. Adds budget-vs-actual tracking, a trip-budget tracker, and a Plotly analytics dashboard with spending-pace projection.",
+        stack: "FastAPI \u00b7 MongoDB \u00b7 React 19 \u00b7 EasyOCR \u00b7 OpenCV \u00b7 PyTorch \u00b7 Docker",
+        repo: null,
+        repoNote: "[UPDATE AFTER RENAMING Capstone-Project]"
     },
     {
         id: 4,
-        title: "Panel Discussion Organization",
-        category: "web",
-        description: "Organized IT discussion on Innovation in Energy Management",
-        image: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60"
-    },
-    {
-        id: 5,
-        title: "Python Data Projects",
-        category: "data",
-        description: "Various data science projects using Python libraries",
-        image: "https://images.unsplash.com/photo-1526379879527-8559ecfcaec7?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60"
-    },
-    {
-        id: 6,
-        title: "Interactive Hangman Experience",
-        category: "Web Development",
-        description: "A sleek, responsive word-guessing game featuring dynamic SVG animations, keyboard event handling, and custom difficulty algorithms to enhance user engagement.",
-        image: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-        demoLink: "https://nishanmaharjan5.github.io/Hang-Man-game/"
+        title: "Telco Customer Churn Analysis",
+        categories: ["data"],
+        icon: "fas fa-chart-pie",
+        description: "End-to-end churn study across 7,043 telecom customers. A Logistic Regression classifier (79.3% accuracy, 57.3% F1) predicts churn, and K-Means segmentation surfaced four customer groups \u2014 including an \u201cAt-Risk New High-Spenders\u201d segment churning at 48.3%. Explorable through an interactive ipywidgets dashboard.",
+        stack: "Python \u00b7 scikit-learn \u00b7 Pandas \u00b7 NumPy \u00b7 Matplotlib \u00b7 Seaborn \u00b7 ipywidgets",
+        repo: "https://github.com/NishanMaharjan5/customer-churn-analysis-ml"
     }
 ];
+
+// Display labels for the category keys above
+const categoryLabels = {
+    ai: "AI & ML",
+    web: "Web",
+    data: "Data"
+};
 
 // DOM Elements
 const menuBtn = document.querySelector('.menu-btn');
@@ -77,35 +78,33 @@ function initPortfolio() {
     // Add all portfolio items initially
     portfolioItems.forEach(item => {
         const portfolioItem = document.createElement('div');
-        portfolioItem.className = `portfolio-item ${item.category}`;
-        portfolioItem.setAttribute('data-category', item.category);
-        
-        // Check if item has a demoLink and make entire card clickable
-        if (item.demoLink) {
-            portfolioItem.innerHTML = `
-                <a href="${item.demoLink}" target="_blank" class="portfolio-link">
-                    <div class="portfolio-img">
-                        <img src="${item.image}" alt="${item.title}">
-                    </div>
-                    <div class="portfolio-info">
-                        <h3>${item.title}</h3>
-                        <p>${item.description}</p>
-                        <span class="demo-badge">Live Demo →</span>
-                    </div>
-                </a>
-            `;
-        } else {
-            portfolioItem.innerHTML = `
-                <div class="portfolio-img">
-                    <img src="${item.image}" alt="${item.title}">
-                </div>
-                <div class="portfolio-info">
-                    <h3>${item.title}</h3>
-                    <p>${item.description}</p>
-                </div>
-            `;
-        }
-        
+        portfolioItem.className = `portfolio-item ${item.categories.join(' ')}`;
+        // space-separated list so a project can match more than one filter
+        portfolioItem.setAttribute('data-category', item.categories.join(' '));
+
+        const tags = item.categories
+            .map(c => `<span class="portfolio-tag">${categoryLabels[c]}</span>`)
+            .join('');
+
+        const repoLink = item.repo
+            ? `<a href="${item.repo}" target="_blank" rel="noopener" class="portfolio-repo">
+                   <i class="fab fa-github"></i> View Repo
+               </a>`
+            : `<span class="portfolio-repo pending">${item.repoNote}</span>`;
+
+        portfolioItem.innerHTML = `
+            <div class="portfolio-img">
+                <i class="${item.icon}"></i>
+            </div>
+            <div class="portfolio-info">
+                <div class="portfolio-tags">${tags}</div>
+                <h3>${item.title}</h3>
+                <p>${item.description}</p>
+                <p class="portfolio-stack">${item.stack}</p>
+                ${repoLink}
+            </div>
+        `;
+
         portfolioContent.appendChild(portfolioItem);
     });
     
@@ -122,7 +121,8 @@ function initPortfolio() {
             // Filter portfolio items
             const allItems = document.querySelectorAll('.portfolio-item');
             allItems.forEach(item => {
-                if (filterValue === 'all' || item.getAttribute('data-category') === filterValue) {
+                const cats = (item.getAttribute('data-category') || '').split(' ');
+                if (filterValue === 'all' || cats.includes(filterValue)) {
                     item.style.display = 'block';
                     setTimeout(() => {
                         item.style.opacity = '1';
