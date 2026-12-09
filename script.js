@@ -11,6 +11,17 @@ const portfolioItems = [
         repo: "https://github.com/NishanMaharjan5/Futstats"
     },
     {
+        id: 5,
+        title: "Nabil Bank RAG Assistant",
+        categories: ["ai"],
+        icon: "fas fa-comments",
+        description: "A question-answering assistant over a bank's public website that answers with citations or says when the site doesn't cover something. Built with a frozen evaluation set, pre-registered experiments and my own hand grading, including catching an AI judge that overstated accuracy.",
+        stats: ["43/46 right page in top 5", "76% hand-graded correct", "~3 s per answer"],
+        stack: "Python \u00b7 FastAPI \u00b7 RAG \u00b7 sentence-transformers \u00b7 Cross-encoder \u00b7 Groq API \u00b7 Ollama \u00b7 Docker \u00b7 pytest \u00b7 GitHub Actions",
+        note: "Independent project, not affiliated with Nabil Bank.",
+        repo: "https://github.com/NishanMaharjan5/nabil-rag"
+    },
+    {
         id: 2,
         title: "Automated Assignment Grading & Feedback System",
         categories: ["ai", "web"],
@@ -90,6 +101,12 @@ function initPortfolio() {
                </a>`
             : `<span class="portfolio-repo pending">${item.repoNote}</span>`;
 
+        const stats = item.stats
+            ? `<div class="portfolio-stats">${item.stats.map(v => `<span class="portfolio-stat">${v}</span>`).join('')}</div>`
+            : '';
+
+        const note = item.note ? `<p class="portfolio-note">${item.note}</p>` : '';
+
         portfolioItem.innerHTML = `
             <div class="portfolio-img">
                 <i class="${item.icon}"></i>
@@ -98,7 +115,9 @@ function initPortfolio() {
                 <div class="portfolio-tags">${tags}</div>
                 <h3>${item.title}</h3>
                 <p>${item.description}</p>
+                ${stats}
                 <p class="portfolio-stack">${item.stack}</p>
+                ${note}
                 ${repoLink}
             </div>
         `;

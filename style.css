@@ -846,3 +846,50 @@ footer .social a:hover {
 .contact-info .info-item a:hover {
     text-decoration: underline;
 }
+
+/* Optional card extras: stat badges and an attribution note.
+   Uses existing colour tokens only - no new palette. */
+.portfolio-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+}
+
+.portfolio-stat {
+    display: inline-block;
+    background: var(--light-gray);
+    color: var(--secondary);
+    padding: 5px 12px;
+    border-radius: 5px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.portfolio-note {
+    margin-top: 12px;
+    font-size: 0.78rem !important;
+    color: var(--gray);
+    font-style: italic;
+}
+
+/* Mobile overflow fix: the About "Email:" row pairs a fixed 100px label with an
+   unbreakable address, whose min-content width forced the grid track wider than
+   the container (390px viewport overflowed to 401px). Under 576px the label
+   stacks above its value, so the address keeps a whole line to itself and never
+   breaks mid-word. */
+.about-content > * {
+    min-width: 0;
+}
+
+@media (max-width: 576px) {
+    .about-text .info-item {
+        flex-direction: column;
+    }
+
+    .about-text .info-item span {
+        width: auto;
+        margin-bottom: 2px;
+    }
+}
