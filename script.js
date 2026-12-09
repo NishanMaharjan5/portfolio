@@ -57,137 +57,357 @@ const categoryLabels = {
     data: "Data"
 };
 
-// DOM Elements
-const menuBtn = document.querySelector('.menu-btn');
-const navLinks = document.querySelector('.nav-links');
-const portfolioContent = document.querySelector('.portfolio-content');
-const filterBtns = document.querySelectorAll('.filter-btn');
+// =====================================================================
+// Interface (Liquid Glass redesign). Content lives in the data above;
+// everything below only renders and animates it.
+// =====================================================================
 
-// Mobile Menu Toggle
-menuBtn.addEventListener('click', () => {
-    navLinks.classList.toggle('active');
-    menuBtn.innerHTML = navLinks.classList.contains('active') 
-        ? '<i class="fas fa-times"></i>' 
-        : '<i class="fas fa-bars"></i>';
-});
+// Font Awesome class names in the data map to inline SVG sprite ids (index.htm).
+const projectIcons = {
+    "fas fa-futbol": "i-ball",
+    "fas fa-comments": "i-messages",
+    "fas fa-graduation-cap": "i-cap",
+    "fas fa-receipt": "i-receipt",
+    "fas fa-chart-pie": "i-pie"
+};
 
-// Close mobile menu when clicking on a link
-document.querySelectorAll('.nav-links a').forEach(link => {
-    link.addEventListener('click', () => {
-        navLinks.classList.remove('active');
-        menuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+// Step 1 preview: render one card (the one with stat badges). Step 2 renders all.
+const PREVIEW_PROJECT_IDS = [5];
+
+const root = document.documentElement;
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+// Autoplaying motion (role rotation, count-ups) stops for reduced motion AND for the pause button.
+const autoplayAllowed = () => !reducedMotion.matches && !root.classList.contains("motion-paused");
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const svgIcon = id => `<svg class="icon" aria-hidden="true"><use href="#${id}"/></svg>`;
+const store = (key, value) => { try { localStorage.setItem(key, value); } catch (e) { /* storage blocked */ } };
+const stored = key => { try { return localStorage.getItem(key); } catch (e) { return null; } };
+
+// Same damped spring as --ease-spring in style.css (zeta 0.78, settled by t = 1).
+const spring = (() => {
+    const zeta = 0.78, zw = -Math.log(0.004), wd = (zw / zeta) * Math.sqrt(1 - zeta * zeta);
+    return t => 1 - Math.exp(-zw * t) * (Math.cos(wd * t) + (zw / wd) * Math.sin(wd * t));
+})();
+
+// ---------- Theme ----------
+function initTheme() {
+    const btn = document.querySelector(".theme-toggle");
+    const meta = document.querySelector('meta[name="theme-color"]');
+    const sync = () => {
+        const dark = root.dataset.theme !== "light";
+        btn.setAttribute("aria-pressed", String(dark));
+        meta.setAttribute("content", dark ? "#090A14" : "#EEF0FA");
+    };
+    btn.addEventListener("click", () => {
+        root.dataset.theme = root.dataset.theme === "light" ? "dark" : "light";
+        store("theme", root.dataset.theme);
+        sync();
     });
-});
-
-// Initialize Portfolio
-function initPortfolio() {
-    // Clear the portfolio content
-    portfolioContent.innerHTML = '';
-    
-    // Add all portfolio items initially
-    portfolioItems.forEach(item => {
-        const portfolioItem = document.createElement('div');
-        portfolioItem.className = `portfolio-item ${item.categories.join(' ')}`;
-        // space-separated list so a project can match more than one filter
-        portfolioItem.setAttribute('data-category', item.categories.join(' '));
-
-        const tags = item.categories
-            .map(c => `<span class="portfolio-tag">${categoryLabels[c]}</span>`)
-            .join('');
-
-        const repoLink = item.repo
-            ? `<a href="${item.repo}" target="_blank" rel="noopener" class="portfolio-repo">
-                   <i class="fab fa-github"></i> View Repo
-               </a>`
-            : `<span class="portfolio-repo pending">${item.repoNote}</span>`;
-
-        const stats = item.stats
-            ? `<div class="portfolio-stats">${item.stats.map(v => `<span class="portfolio-stat">${v}</span>`).join('')}</div>`
-            : '';
-
-        const note = item.note ? `<p class="portfolio-note">${item.note}</p>` : '';
-
-        portfolioItem.innerHTML = `
-            <div class="portfolio-img">
-                <i class="${item.icon}"></i>
-            </div>
-            <div class="portfolio-info">
-                <div class="portfolio-tags">${tags}</div>
-                <h3>${item.title}</h3>
-                <p>${item.description}</p>
-                ${stats}
-                <p class="portfolio-stack">${item.stack}</p>
-                ${note}
-                ${repoLink}
-            </div>
-        `;
-
-        portfolioContent.appendChild(portfolioItem);
+    // Follow the OS setting until the visitor picks a theme themselves.
+    window.matchMedia("(prefers-color-scheme: light)").addEventListener("change", e => {
+        if (!stored("theme")) { root.dataset.theme = e.matches ? "light" : "dark"; sync(); }
     });
-    
-    // Add event listeners to filter buttons
-    filterBtns.forEach(button => {
-        button.addEventListener('click', () => {
-            // Remove active class from all buttons
-            filterBtns.forEach(btn => btn.classList.remove('active'));
-            // Add active class to clicked button
-            button.classList.add('active');
-            
-            const filterValue = button.getAttribute('data-filter');
-            
-            // Filter portfolio items
-            const allItems = document.querySelectorAll('.portfolio-item');
-            allItems.forEach(item => {
-                const cats = (item.getAttribute('data-category') || '').split(' ');
-                if (filterValue === 'all' || cats.includes(filterValue)) {
-                    item.style.display = 'block';
-                    setTimeout(() => {
-                        item.style.opacity = '1';
-                        item.style.transform = 'translateY(0)';
-                    }, 10);
-                } else {
-                    item.style.opacity = '0';
-                    item.style.transform = 'translateY(20px)';
-                    setTimeout(() => {
-                        item.style.display = 'none';
-                    }, 300);
-                }
-            });
-        });
+    sync();
+}
+
+// ---------- Navigation ----------
+function initNav() {
+    const nav = document.querySelector(".nav");
+    const menuBtn = nav.querySelector(".nav__menu-btn");
+    const indicator = nav.querySelector(".nav__indicator");
+    const desktop = window.matchMedia("(min-width: 860px)");
+    const pairs = [...nav.querySelectorAll(".nav__links a")]
+        .map(link => ({ link, section: document.querySelector(link.hash) }))
+        .filter(p => p.section);
+    let active = null;
+
+    // Condense the pill once the page has scrolled.
+    let condensed = null;
+    const onScroll = () => {
+        const c = window.scrollY > 24;
+        if (c !== condensed) { condensed = c; nav.classList.toggle("is-condensed", c); }
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+
+    // Sliding active indicator (desktop pill only).
+    function placeIndicator(animate = true) {
+        if (!active || !desktop.matches) { indicator.classList.remove("is-visible"); return; }
+        const jump = !animate || !indicator.classList.contains("is-visible");
+        if (jump) indicator.classList.add("no-anim");
+        indicator.style.setProperty("--x", active.offsetLeft + "px");
+        indicator.style.setProperty("--w", active.offsetWidth + "px");
+        indicator.classList.add("is-visible");
+        if (jump) { void indicator.offsetWidth; indicator.classList.remove("no-anim"); }
+    }
+
+    function setActive(link) {
+        if (link === active) return;
+        if (active) active.removeAttribute("aria-current");
+        active = link;
+        if (link) link.setAttribute("aria-current", "true");
+        placeIndicator();
+    }
+
+    // Scroll spy: the section crossing a thin band ~40% down the viewport is current.
+    const onScreen = new Set();
+    const spy = new IntersectionObserver(entries => {
+        entries.forEach(e => (e.isIntersecting ? onScreen.add(e.target) : onScreen.delete(e.target)));
+        const current = pairs.filter(p => onScreen.has(p.section)).pop();
+        setActive(current ? current.link : null);
+    }, { rootMargin: "-40% 0px -55% 0px" });
+    pairs.forEach(p => spy.observe(p.section));
+
+    // Mobile menu
+    const setMenu = open => {
+        nav.classList.toggle("is-open", open);
+        menuBtn.setAttribute("aria-expanded", String(open));
+        menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    };
+    menuBtn.addEventListener("click", () => setMenu(!nav.classList.contains("is-open")));
+    pairs.forEach(p => p.link.addEventListener("click", () => setMenu(false)));
+    document.addEventListener("click", e => { if (!nav.contains(e.target)) setMenu(false); });
+    document.addEventListener("keydown", e => {
+        if (e.key === "Escape" && nav.classList.contains("is-open")) { setMenu(false); menuBtn.focus(); }
+    });
+    desktop.addEventListener("change", () => { setMenu(false); placeIndicator(false); });
+
+    let resizeFrame = 0;
+    window.addEventListener("resize", () => {
+        cancelAnimationFrame(resizeFrame);
+        resizeFrame = requestAnimationFrame(() => placeIndicator(false));
+    });
+    // Link widths change once Inter replaces the fallback font.
+    if (document.fonts) document.fonts.ready.then(() => placeIndicator(false));
+}
+
+// ---------- Hero: rotating role line + pause control ----------
+function initRoles() {
+    const line = document.querySelector(".hero__role");
+    const roles = [...line.querySelectorAll(".role")];
+    const toggle = line.querySelector(".motion-toggle");
+    let index = 0;
+    let held = false;
+
+    const syncToggle = () => toggle.setAttribute("aria-pressed", String(root.classList.contains("motion-paused")));
+    toggle.addEventListener("click", () => {
+        const paused = root.classList.toggle("motion-paused");
+        store("motion", paused ? "paused" : "running");
+        syncToggle();
+    });
+    syncToggle();
+
+    // Hold the current role while the visitor points at or focuses the line.
+    line.addEventListener("pointerenter", () => { held = true; });
+    line.addEventListener("pointerleave", () => { held = false; });
+    line.addEventListener("focusin", () => { held = true; });
+    line.addEventListener("focusout", () => { held = false; });
+
+    setInterval(() => {
+        if (held || document.hidden || !autoplayAllowed()) return;
+        roles.forEach(r => r.classList.remove("is-leaving"));
+        roles[index].classList.replace("is-active", "is-leaving");
+        index = (index + 1) % roles.length;
+        roles[index].classList.add("is-active");
+    }, 2600);
+}
+
+// ---------- Stat badges ----------
+// "43/46 right page in top 5" -> value "43/46", label "right page in top 5"; the
+// first integer in the value counts up, the rest ("/46", "%", "~", " s") stays put.
+function parseStat(text) {
+    const m = text.match(/^(~?\d[\d.,/%]*(?:\s(?:s|ms|x)\b)?)\s+(.+)$/);
+    const value = m ? m[1] : text;
+    const n = value.match(/^(\D*)(\d+)(.*)$/);
+    return { value, label: m ? m[2] : "", prefix: n ? n[1] : "", num: n ? n[2] : null, suffix: n ? n[3] : "" };
+}
+
+function statHTML(text) {
+    const s = parseStat(text);
+    const counts = s.num !== null;
+    const shown = counts && autoplayAllowed() ? s.prefix + "0" + s.suffix : s.value;
+    const data = counts ? ` data-count data-prefix="${esc(s.prefix)}" data-num="${s.num}" data-suffix="${esc(s.suffix)}"` : "";
+    return `<li class="stat">
+        <span class="stat__value"><span class="stat__ghost" aria-hidden="true">${esc(s.value)}</span><span aria-hidden="true"${data}>${esc(shown)}</span><span class="sr-only">${esc(s.value)}</span></span>
+        <span class="stat__label">${esc(s.label)}</span>
+    </li>`;
+}
+
+function countUp(el) {
+    const { prefix, num, suffix } = el.dataset;
+    const target = Number(num);
+    const show = v => { el.textContent = prefix + v + suffix; };
+    if (!autoplayAllowed()) { show(target); return; }
+    const start = performance.now();
+    const duration = 1200;
+    show(0);
+    const frame = now => {
+        const t = Math.min(1, (now - start) / duration);
+        show(Math.min(target, Math.round(spring(t) * target))); // clamp: never display a value past the real one
+        if (t < 1) requestAnimationFrame(frame);
+    };
+    requestAnimationFrame(frame);
+}
+
+// ---------- Project cards ----------
+const tagsHTML = item => item.categories.map(c => `<li class="tag">${esc(categoryLabels[c])}</li>`).join("");
+const stackOf = item => item.stack.split(" · ");
+
+function cardHTML(item) {
+    const stack = stackOf(item);
+    const shown = stack.slice(0, 4);
+    const more = stack.length - shown.length;
+    const repo = item.repo
+        ? `<a class="project-card__repo" href="${esc(item.repo)}" target="_blank" rel="noopener">${svgIcon("i-github")}View Repo<span class="sr-only"> for ${esc(item.title)} (opens in a new tab)</span></a>`
+        : `<span class="project-card__repo is-pending">${esc(item.repoNote || "")}</span>`;
+    return `<article class="project-card glass">
+        <div class="project-card__top">
+            <span class="icon-tile" aria-hidden="true">${svgIcon(projectIcons[item.icon] || "i-messages")}</span>
+            <ul class="tags" role="list">${tagsHTML(item)}</ul>
+        </div>
+        <h3 class="project-card__title">${esc(item.title)}</h3>
+        <p class="project-card__desc">${esc(item.description)}</p>
+        ${item.stats ? `<ul class="stats" role="list">${item.stats.map(statHTML).join("")}</ul>` : ""}
+        <ul class="chips" role="list" aria-label="Stack">${shown.map(s => `<li class="chip">${esc(s)}</li>`).join("")}${more > 0 ? `<li class="chip chip--more">+${more}<span class="sr-only"> more</span></li>` : ""}</ul>
+        <div class="project-card__foot">
+            <button class="project-card__open" type="button" aria-haspopup="dialog" data-project="${item.id}">View details<span class="sr-only">: ${esc(item.title)}</span>${svgIcon("i-arrow-right")}</button>
+            ${repo}
+        </div>
+    </article>`;
+}
+
+function renderProjects(openSheet) {
+    const grid = document.querySelector(".projects-grid");
+    const items = portfolioItems.filter(p => PREVIEW_PROJECT_IDS.includes(p.id));
+    grid.innerHTML = items.map((item, i) => `<li data-reveal style="--i:${i}">${cardHTML(item)}</li>`).join("");
+    grid.addEventListener("click", e => {
+        const btn = e.target.closest(".project-card__open");
+        if (btn) openSheet(portfolioItems.find(p => p.id === Number(btn.dataset.project)), btn);
     });
 }
 
-// Navbar scroll effect
-window.addEventListener('scroll', () => {
-    const navbar = document.querySelector('.navbar');
-    if (window.scrollY > 50) {
-        navbar.style.background = 'rgba(255, 255, 255, 0.98)';
-        navbar.style.boxShadow = '0 5px 20px rgba(0, 0, 0, 0.1)';
-    } else {
-        navbar.style.background = 'rgba(255, 255, 255, 0.95)';
-        navbar.style.boxShadow = '0 5px 15px rgba(0, 0, 0, 0.1)';
-    }
-});
+// ---------- Project sheet ----------
+function initSheet() {
+    const sheet = document.getElementById("project-sheet");
+    const panel = sheet.querySelector(".sheet__panel");
+    const head = sheet.querySelector(".sheet__head");
+    const phone = window.matchMedia("(max-width: 719.98px)");
+    const q = sel => sheet.querySelector(sel);
+    let opener = null;
+    let closeTimer = 0;
 
-// Initialize everything when page loads
-document.addEventListener('DOMContentLoaded', () => {
-    initPortfolio();
-    
-    // Add smooth scrolling for navigation links
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function(e) {
-            e.preventDefault();
-            
-            const targetId = this.getAttribute('href');
-            if (targetId === '#') return;
-            
-            const targetElement = document.querySelector(targetId);
-            if (targetElement) {
-                window.scrollTo({
-                    top: targetElement.offsetTop - 80,
-                    behavior: 'smooth'
-                });
-            }
-        });
+    function fill(item) {
+        q(".sheet__head .icon-tile").innerHTML = svgIcon(projectIcons[item.icon] || "i-messages");
+        q(".sheet__head .tags").innerHTML = tagsHTML(item);
+        q(".sheet__title").textContent = item.title;
+        q(".stats").innerHTML = (item.stats || []).map(statHTML).join("");
+        q(".sheet__desc").textContent = item.description;
+        q(".chips").innerHTML = stackOf(item).map(s => `<li class="chip">${esc(s)}</li>`).join("");
+        q(".sheet__note").textContent = item.note || "";
+        q(".sheet__actions").innerHTML = item.repo
+            ? `<a class="btn btn--primary" href="${esc(item.repo)}" target="_blank" rel="noopener">${svgIcon("i-github")}View Repo<span class="sr-only"> (opens in a new tab)</span></a>`
+            : "";
+        q(".sheet__body").scrollTop = 0;
+    }
+
+    function open(item, from) {
+        if (!item) return;
+        clearTimeout(closeTimer);
+        opener = from;
+        fill(item);
+        if (!sheet.open) sheet.showModal();
+        void panel.offsetWidth; // flush styles so the entry transition starts from the closed state
+        sheet.classList.add("is-open");
+        sheet.querySelectorAll("[data-count]").forEach(countUp);
+    }
+
+    function close() {
+        if (!sheet.open || !sheet.classList.contains("is-open")) return;
+        sheet.classList.remove("is-open");
+        clearTimeout(closeTimer);
+        // Final state is set by the timer, not by transitionend, so an interrupted animation can't strand it.
+        closeTimer = setTimeout(() => sheet.close(), reducedMotion.matches ? 0 : 300);
+    }
+
+    sheet.addEventListener("close", () => {
+        sheet.classList.remove("is-open");
+        panel.style.transform = "";
+        if (opener && document.contains(opener)) opener.focus();
     });
-});
+    sheet.addEventListener("cancel", e => { e.preventDefault(); close(); }); // Esc animates out too
+    sheet.addEventListener("click", e => { if (e.target === sheet) close(); }); // tap on the scrim
+    q(".sheet__close").addEventListener("click", close);
+
+    // Drag-to-dismiss on phones (the close button and Esc remain the non-drag alternatives).
+    let drag = null;
+    head.addEventListener("pointerdown", e => {
+        if (!phone.matches || e.button !== 0 || e.target.closest("button, a")) return;
+        drag = { id: e.pointerId, y0: e.clientY, dy: 0, moved: false, lastY: e.clientY, lastT: e.timeStamp, v: 0 };
+        head.setPointerCapture(e.pointerId);
+    });
+    head.addEventListener("pointermove", e => {
+        if (!drag || e.pointerId !== drag.id) return;
+        const dy = e.clientY - drag.y0;
+        if (!drag.moved && Math.abs(dy) < 6) return; // movement threshold before dragging
+        drag.moved = true;
+        panel.classList.add("is-dragging");
+        drag.dy = dy > 0 ? dy : dy / 4; // rubber-band when pulled upwards
+        const dt = e.timeStamp - drag.lastT;
+        if (dt > 0) drag.v = (e.clientY - drag.lastY) / dt;
+        drag.lastY = e.clientY;
+        drag.lastT = e.timeStamp;
+        panel.style.transform = `translateY(${drag.dy}px)`;
+    });
+    const endDrag = e => {
+        if (!drag || e.pointerId !== drag.id) return;
+        const { dy, v, moved } = drag;
+        drag = null;
+        if (!moved) return;
+        panel.classList.remove("is-dragging");
+        panel.style.transform = ""; // the CSS transition continues from where the finger let go
+        if (dy > Math.min(140, panel.offsetHeight * 0.25) || v > 0.6) close();
+    };
+    head.addEventListener("pointerup", endDrag);
+    head.addEventListener("pointercancel", endDrag);
+
+    return open;
+}
+
+// ---------- Scroll reveal (+ count-up when a card arrives) ----------
+function initReveal() {
+    const els = document.querySelectorAll("[data-reveal]");
+    const arrive = el => {
+        el.classList.add("is-in");
+        el.querySelectorAll("[data-count]").forEach(countUp);
+    };
+    if (!("IntersectionObserver" in window)) { els.forEach(arrive); return; }
+    const io = new IntersectionObserver(entries => entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        arrive(e.target);
+        io.unobserve(e.target);
+    }), { rootMargin: "0px 0px -10% 0px", threshold: 0.15 });
+    els.forEach(el => io.observe(el));
+}
+
+// ---------- Legacy icon font ----------
+// About/Skills/Contact/footer still use Font Awesome until they are redesigned; fetch it
+// after the page has loaded so its ~250 KB of webfonts never compete with the hero.
+function loadLegacyIconFont() {
+    const add = () => {
+        const link = document.createElement("link");
+        link.rel = "stylesheet";
+        link.href = "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css";
+        document.head.appendChild(link);
+    };
+    if (document.readyState === "complete") add();
+    else window.addEventListener("load", add, { once: true });
+}
+
+// script.js loads at the end of <body>, so the DOM is ready.
+initTheme();
+initNav();
+initRoles();
+renderProjects(initSheet());
+initReveal();
+loadLegacyIconFont();
