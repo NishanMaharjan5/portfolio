@@ -113,7 +113,7 @@ function initTheme() {
     const sync = () => {
         const dark = root.dataset.theme !== "light";
         btn.setAttribute("aria-pressed", String(dark));
-        meta.setAttribute("content", dark ? "#090A14" : "#EEF0FA");
+        meta.setAttribute("content", dark ? "#051F20" : "#DAF1DE");
     };
     btn.addEventListener("click", () => {
         root.dataset.theme = root.dataset.theme === "light" ? "dark" : "light";
