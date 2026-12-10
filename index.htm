@@ -25,7 +25,7 @@
     <noscript>
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&family=JetBrains+Mono:wght@400..600&display=swap">
     </noscript>
-    <link rel="stylesheet" href="style.css?v=20261210-r4">
+    <link rel="stylesheet" href="style.css?v=20261210-r5">
 </head>
 <body>
     <!-- Icon sprite (Lucide-style strokes) -->
@@ -166,12 +166,14 @@
                     <li><a class="icon-btn" href="mailto:neeshanmaharjan5@gmail.com" aria-label="Email"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></a></li>
                 </ul>
             </div>
-            <!-- Photo: a background-removed cut-out over a soft glow (a large framed stage on desktop,
-                 a small round avatar above the name on phones). To use a different photo, run
-                 tools/photo-cutout.sh path/to/photo.jpg — it regenerates the three files referenced here. -->
+            <!-- Photo: the full photo in a framed stage on desktop; on phones a square face crop
+                 shown as a small round avatar above the name (art direction via <picture>). -->
             <figure class="hero__photo">
                 <div class="photo-stage">
-                    <img src="images/photo-cutout-720.webp?v=202612101412" srcset="images/photo-cutout-300.webp?v=202612101412 300w, images/photo-cutout-480.webp?v=202612101412 480w, images/photo-cutout-720.webp?v=202612101412 720w" sizes="(min-width: 900px) 380px, 150px" alt="Nishan Maharjan" width="720" height="840" fetchpriority="high" decoding="async">
+                    <picture>
+                        <source media="(max-width: 899.98px)" srcset="images/hero-avatar-240.webp?v=20261210-r5 240w, images/hero-avatar-360.webp?v=20261210-r5 360w" sizes="120px" width="360" height="360">
+                        <img src="images/hero-photo-760.webp?v=20261210-r5" srcset="images/hero-photo-480.webp?v=20261210-r5 480w, images/hero-photo-760.webp?v=20261210-r5 760w" sizes="380px" alt="Nishan Maharjan" width="760" height="887" fetchpriority="high" decoding="async">
+                    </picture>
                 </div>
             </figure>
         </div>
@@ -434,7 +436,7 @@
         </div>
     </dialog>
 
-    <script src="script.js?v=20261210-r4"></script>
+    <script src="script.js?v=20261210-r5"></script>
     <script>
         const scriptURL = 'https://script.google.com/macros/s/AKfycbyQbGZ1AMf5KpxF1k7mdGsO6mwrZRvnwEXL1oGBTrKVOgUoTHO1DJIQaNm0lOC00dau3A/exec'
         const form = document.forms['submit-to-google-sheet']
