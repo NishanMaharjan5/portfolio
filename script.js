@@ -1,5 +1,6 @@
 // Portfolio Data
 // `categories` drives the filter tabs (all / ai / web / data); a project can carry more than one.
+// `stats` are badge figures taken from the CV: { value, label }; the first number in `value` counts up.
 const portfolioItems = [
     {
         id: 1,
@@ -8,6 +9,11 @@ const portfolioItems = [
         icon: "fas fa-futbol",
         description: "Upload a raw futsal match video, get back a tactical dashboard: possession splits, positional heatmaps, pass networks and an annotated tracked-player video. Detection is a YOLOv8 model I trained on a dataset I built myself \u2014 498 hand-labeled frames, 3,738 annotations \u2014 reaching mAP@50 of 92%. ByteTrack maintains player identity across frames. 2nd runner-up, IIMS x Perception International Hackathon.",
         stack: "Python \u00b7 YOLOv8 \u00b7 ByteTrack \u00b7 OpenCV \u00b7 scikit-learn \u00b7 FastAPI \u00b7 ffmpeg",
+        stats: [
+            { value: "92%", label: "mAP@50" },
+            { value: "2nd", label: "Runner-Up" },
+            { value: "498", label: "labelled frames" }
+        ],
         repo: "https://github.com/NishanMaharjan5/Futstats"
     },
     {
@@ -16,7 +22,11 @@ const portfolioItems = [
         categories: ["ai"],
         icon: "fas fa-comments",
         description: "A question-answering assistant over a bank's public website that answers with citations or says when the site doesn't cover something. Built with a frozen evaluation set, pre-registered experiments and my own hand grading, including catching an AI judge that overstated accuracy.",
-        stats: ["43/46 right page in top 5", "76% hand-graded correct", "~3 s per answer"],
+        stats: [
+            { value: "43/46", label: "right page in top 5" },
+            { value: "76%", label: "hand-graded correct" },
+            { value: "~3 s", label: "per answer" }
+        ],
         stack: "Python \u00b7 FastAPI \u00b7 RAG \u00b7 sentence-transformers \u00b7 Cross-encoder \u00b7 Groq API \u00b7 Ollama \u00b7 Docker \u00b7 pytest \u00b7 GitHub Actions",
         note: "Independent project, not affiliated with Nabil Bank.",
         repo: "https://github.com/NishanMaharjan5/nabil-rag"
@@ -28,6 +38,10 @@ const portfolioItems = [
         icon: "fas fa-graduation-cap",
         description: "Teachers write a rubric; a fine-tuned DistilBERT model proposes a score for each criterion and a teacher approves or overrides it before any student sees a grade. Scores QWK 0.841 on the public ASAP-AES benchmark \u2014 statistically indistinguishable from a second human rater \u2014 against 0.765 for a Sentence-BERT + Ridge baseline. Python code submissions are executed inside an OS-level sandbox with no file or network access.",
         stack: "PyTorch \u00b7 Hugging Face Transformers \u00b7 Flask \u00b7 PostgreSQL \u00b7 React (Vite)",
+        stats: [
+            { value: "0.841", label: "QWK" },
+            { value: "~136 ms", label: "per essay" }
+        ],
         repo: "https://github.com/NishanMaharjan5/grading-system"
     },
     {
@@ -46,6 +60,10 @@ const portfolioItems = [
         icon: "fas fa-chart-pie",
         description: "End-to-end churn study across 7,043 telecom customers. A Logistic Regression classifier (79.3% accuracy, 57.3% F1) predicts churn, and K-Means segmentation surfaced four customer groups \u2014 including an \u201cAt-Risk New High-Spenders\u201d segment churning at 48.3%. Explorable through an interactive ipywidgets dashboard.",
         stack: "Python \u00b7 scikit-learn \u00b7 Pandas \u00b7 NumPy \u00b7 Matplotlib \u00b7 Seaborn \u00b7 ipywidgets",
+        stats: [
+            { value: "79.3%", label: "accuracy" },
+            { value: "4", label: "segments" }
+        ],
         repo: "https://github.com/NishanMaharjan5/customer-churn-analysis-ml"
     }
 ];
@@ -71,8 +89,6 @@ const projectIcons = {
     "fas fa-chart-pie": "i-pie"
 };
 
-// Step 1 preview: render one card (the one with stat badges). Step 2 renders all.
-const PREVIEW_PROJECT_IDS = [5];
 
 const root = document.documentElement;
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -214,38 +230,41 @@ function initRoles() {
 }
 
 // ---------- Stat badges ----------
-// "43/46 right page in top 5" -> value "43/46", label "right page in top 5"; the
-// first integer in the value counts up, the rest ("/46", "%", "~", " s") stays put.
-function parseStat(text) {
-    const m = text.match(/^(~?\d[\d.,/%]*(?:\s(?:s|ms|x)\b)?)\s+(.+)$/);
-    const value = m ? m[1] : text;
-    const n = value.match(/^(\D*)(\d+)(.*)$/);
-    return { value, label: m ? m[2] : "", prefix: n ? n[1] : "", num: n ? n[2] : null, suffix: n ? n[3] : "" };
+// Which values count up: "43/46" (43), "92%", "0.841" (keeps 3 decimals), "~136 ms", "~3 s".
+// Anything else ("2nd") is shown as written.
+function countable(value) {
+    const m = value.match(/^(~?)(\d+(?:\.\d+)?)(%|\/\d+|\s(?:s|ms))?$/);
+    if (!m) return null;
+    return { prefix: m[1], num: m[2], decimals: (m[2].split(".")[1] || "").length, suffix: m[3] || "" };
 }
 
-function statHTML(text) {
-    const s = parseStat(text);
-    const counts = s.num !== null;
-    const shown = counts && autoplayAllowed() ? s.prefix + "0" + s.suffix : s.value;
-    const data = counts ? ` data-count data-prefix="${esc(s.prefix)}" data-num="${s.num}" data-suffix="${esc(s.suffix)}"` : "";
+function statHTML({ value, label }) {
+    const c = countable(value);
+    const shown = c && autoplayAllowed() ? c.prefix + (0).toFixed(c.decimals) + c.suffix : value;
+    const data = c ? ` data-count data-prefix="${esc(c.prefix)}" data-num="${c.num}" data-decimals="${c.decimals}" data-suffix="${esc(c.suffix)}"` : "";
     return `<li class="stat">
-        <span class="stat__value"><span class="stat__ghost" aria-hidden="true">${esc(s.value)}</span><span aria-hidden="true"${data}>${esc(shown)}</span><span class="sr-only">${esc(s.value)}</span></span>
-        <span class="stat__label">${esc(s.label)}</span>
+        <span class="stat__value"><span class="stat__ghost" aria-hidden="true">${esc(value)}</span><span aria-hidden="true"${data}>${esc(shown)}</span><span class="sr-only">${esc(value)}</span></span>
+        <span class="stat__label">${esc(label)}</span>
     </li>`;
 }
 
 function countUp(el) {
     const { prefix, num, suffix } = el.dataset;
+    const decimals = Number(el.dataset.decimals);
     const target = Number(num);
-    const show = v => { el.textContent = prefix + v + suffix; };
+    const show = v => { el.textContent = prefix + v.toFixed(decimals) + suffix; };
     if (!autoplayAllowed()) { show(target); return; }
     const start = performance.now();
     const duration = 1200;
     show(0);
     const frame = now => {
         const t = Math.min(1, (now - start) / duration);
-        show(Math.min(target, Math.round(spring(t) * target))); // clamp: never display a value past the real one
-        if (t < 1) requestAnimationFrame(frame);
+        if (t < 1) {
+            show(Math.min(target, spring(t) * target)); // clamp: never display a value past the real one
+            requestAnimationFrame(frame);
+        } else {
+            show(target);
+        }
     };
     requestAnimationFrame(frame);
 }
@@ -269,6 +288,7 @@ function cardHTML(item) {
         <h3 class="project-card__title">${esc(item.title)}</h3>
         <p class="project-card__desc">${esc(item.description)}</p>
         ${item.stats ? `<ul class="stats" role="list">${item.stats.map(statHTML).join("")}</ul>` : ""}
+        ${item.note ? `<p class="project-card__note">${esc(item.note)}</p>` : ""}
         <ul class="chips" role="list" aria-label="Stack">${shown.map(s => `<li class="chip">${esc(s)}</li>`).join("")}${more > 0 ? `<li class="chip chip--more">+${more}<span class="sr-only"> more</span></li>` : ""}</ul>
         <div class="project-card__foot">
             <button class="project-card__open" type="button" aria-haspopup="dialog" data-project="${item.id}">View details<span class="sr-only">: ${esc(item.title)}</span>${svgIcon("i-arrow-right")}</button>
@@ -279,11 +299,38 @@ function cardHTML(item) {
 
 function renderProjects(openSheet) {
     const grid = document.querySelector(".projects-grid");
-    const items = portfolioItems.filter(p => PREVIEW_PROJECT_IDS.includes(p.id));
-    grid.innerHTML = items.map((item, i) => `<li data-reveal style="--i:${i}">${cardHTML(item)}</li>`).join("");
+    grid.innerHTML = portfolioItems.map((item, i) =>
+        `<li data-reveal data-categories="${item.categories.join(" ")}" style="--i:${i % 3}; view-transition-name: project-${item.id}">${cardHTML(item)}</li>`
+    ).join("");
     grid.addEventListener("click", e => {
         const btn = e.target.closest(".project-card__open");
         if (btn) openSheet(portfolioItems.find(p => p.id === Number(btn.dataset.project)), btn);
+    });
+}
+
+// ---------- Segmented project filter ----------
+function initFilter() {
+    const group = document.querySelector(".segmented");
+    const radios = [...group.querySelectorAll("input")];
+    const status = document.getElementById("project-count");
+    const cards = [...document.querySelectorAll(".projects-grid > li")];
+
+    const apply = value => {
+        let shown = 0;
+        cards.forEach(li => {
+            const match = value === "all" || li.dataset.categories.split(" ").includes(value);
+            li.hidden = !match;
+            if (match) shown += 1;
+        });
+        status.textContent = `Showing ${shown} ${shown === 1 ? "project" : "projects"}`;
+    };
+
+    group.addEventListener("change", e => {
+        group.style.setProperty("--seg", radios.indexOf(e.target)); // slides the thumb
+        const update = () => apply(e.target.value);
+        // Cards glide to their new places where View Transitions exist; elsewhere the grid just updates.
+        if (document.startViewTransition && !reducedMotion.matches) document.startViewTransition(update);
+        else update();
     });
 }
 
@@ -308,7 +355,6 @@ function initSheet() {
         q(".sheet__actions").innerHTML = item.repo
             ? `<a class="btn btn--primary" href="${esc(item.repo)}" target="_blank" rel="noopener">${svgIcon("i-github")}View Repo<span class="sr-only"> (opens in a new tab)</span></a>`
             : "";
-        q(".sheet__body").scrollTop = 0;
     }
 
     function open(item, from) {
@@ -317,6 +363,11 @@ function initSheet() {
         opener = from;
         fill(item);
         if (!sheet.open) sheet.showModal();
+        const body = q(".sheet__body");
+        body.scrollTop = 0; // after showModal: a closed dialog has no layout box to scroll
+        // The body holds no links of its own, so when it overflows it takes focus itself: arrow keys can scroll it.
+        if (body.scrollHeight > body.clientHeight + 1) body.tabIndex = 0;
+        else body.removeAttribute("tabindex");
         void panel.offsetWidth; // flush styles so the entry transition starts from the closed state
         sheet.classList.add("is-open");
         sheet.querySelectorAll("[data-count]").forEach(countUp);
@@ -390,24 +441,10 @@ function initReveal() {
     els.forEach(el => io.observe(el));
 }
 
-// ---------- Legacy icon font ----------
-// About/Skills/Contact/footer still use Font Awesome until they are redesigned; fetch it
-// after the page has loaded so its ~250 KB of webfonts never compete with the hero.
-function loadLegacyIconFont() {
-    const add = () => {
-        const link = document.createElement("link");
-        link.rel = "stylesheet";
-        link.href = "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css";
-        document.head.appendChild(link);
-    };
-    if (document.readyState === "complete") add();
-    else window.addEventListener("load", add, { once: true });
-}
-
 // script.js loads at the end of <body>, so the DOM is ready.
 initTheme();
 initNav();
 initRoles();
 renderProjects(initSheet());
+initFilter();
 initReveal();
-loadLegacyIconFont();

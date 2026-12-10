@@ -17,17 +17,15 @@
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <!-- Fonts load without blocking first paint; metric-matched fallbacks in style.css keep layout stable.
-         Font Awesome (only used by sections not yet redesigned) is loaded after page load by script.js. -->
+    <!-- Fonts load without blocking first paint; metric-matched fallbacks in style.css keep layout stable. -->
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&family=JetBrains+Mono:wght@400..600&display=swap" media="print" onload="this.media='all'">
     <noscript>
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&family=JetBrains+Mono:wght@400..600&display=swap">
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     </noscript>
-    <link rel="stylesheet" href="style.css?v=20261210-r1">
+    <link rel="stylesheet" href="style.css?v=20261210-r2">
 </head>
 <body>
-    <!-- Icon sprite (Lucide-style strokes, inline so no icon font is needed for the new UI) -->
+    <!-- Icon sprite (Lucide-style strokes) -->
     <svg class="sprite" aria-hidden="true" focusable="false">
         <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-17.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
         <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
@@ -37,10 +35,20 @@
         <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></symbol>
         <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14m-6-7 7 7-7 7"/></symbol>
         <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4m4-5 5 5 5-5m-5 5V3"/></symbol>
+        <symbol id="i-send" viewBox="0 0 24 24"><path d="M14.54 21.69a.5.5 0 0 0 .94-.03l6.5-19a.5.5 0 0 0-.64-.63l-19 6.5a.5.5 0 0 0-.02.93l7.93 3.18a2 2 0 0 1 1.11 1.11ZM21.85 2.15 10.91 13.09"/></symbol>
         <symbol id="i-github" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65S8.93 17.38 9 18v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></symbol>
         <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6Z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></symbol>
         <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37Zm1.5-4.87h.01"/></symbol>
-        <!-- project icons -->
+        <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+        <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 5-5.54 10.19-7.4 11.8a1 1 0 0 1-1.2 0C9.54 20.19 4 15 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
+        <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></symbol>
+        <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M15 2v2m0 16v2M2 15h2M2 9h2m16 6h2m-2-6h2M9 2v2m0 16v2"/></symbol>
+        <symbol id="i-server" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><path d="M6 6h.01M6 18h.01"/></symbol>
+        <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="m19 9-5 5-4-4-3 3"/></symbol>
+        <symbol id="i-code" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></symbol>
+        <symbol id="i-briefcase" viewBox="0 0 24 24"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect x="2" y="6" width="20" height="14" rx="2"/></symbol>
+        <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3Z"/></symbol>
+        <!-- project + education icons -->
         <symbol id="i-messages" viewBox="0 0 24 24"><path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2Z"/><path d="M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1"/></symbol>
         <symbol id="i-ball" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m12 7.5 4.3 3.1-1.6 5h-5.4l-1.6-5ZM12 7.5V2.5m4.3 8.1 4.6-1.5m-6.2 6.5 2.8 3.9m-8.2-3.9-2.8 3.9m1.2-10.4L3.1 9.1"/></symbol>
         <symbol id="i-cap" viewBox="0 0 24 24"><path d="M21.42 10.92a1 1 0 0 0-.02-1.84L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.83l8.57 3.91a2 2 0 0 0 1.66 0ZM22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></symbol>
@@ -65,6 +73,7 @@
                 <span class="nav__indicator" aria-hidden="true"></span>
                 <ul class="nav__links">
                     <li><a href="#about">About</a></li>
+                    <li><a href="#experience">Experience</a></li>
                     <li><a href="#portfolio">Projects</a></li>
                     <li><a href="#services">Skills</a></li>
                     <li><a href="#education">Education</a></li>
@@ -105,10 +114,7 @@
                     </span>
                 </p>
                 <p class="hero__tagline" data-rise style="--i:3">I build AI systems and measure whether they actually work.</p>
-                <div class="hero__intro" data-rise style="--i:4">
-                    <p class="hero__sub">Final-year CS student training and shipping AI systems</p>
-                    <p class="hero__desc">Computer vision, NLP, LLM applications and retrieval-augmented generation, and the full stack around them.</p>
-                </div>
+                <p class="hero__intro" data-rise style="--i:4">Final-year CS student · Computer Vision, NLP and RAG</p>
                 <div class="hero__actions" data-rise style="--i:5">
                     <a href="#portfolio" class="btn btn--primary">
                         View Projects
@@ -122,58 +128,76 @@
                 <ul class="hero__social" data-rise style="--i:6">
                     <li><a class="icon-btn" href="https://github.com/NishanMaharjan5" aria-label="GitHub"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg></a></li>
                     <li><a class="icon-btn" href="https://www.linkedin.com/in/nishan-maharjan-b92a3b31a/" aria-label="LinkedIn"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg></a></li>
-                    <li><a class="icon-btn" href="https://www.instagram.com/neeshanx/" aria-label="Instagram"><svg class="icon" aria-hidden="true"><use href="#i-instagram"/></svg></a></li>
+                    <li><a class="icon-btn" href="mailto:neeshanmaharjan5@gmail.com" aria-label="Email"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></a></li>
                 </ul>
             </div>
+            <!-- Photo: a background-removed cut-out over a soft glow (a large framed stage on desktop,
+                 a small round avatar above the name on phones). To use a different photo, run
+                 tools/photo-cutout.sh path/to/photo.jpg — it regenerates the three files referenced here. -->
             <figure class="hero__photo">
-                <div class="photo-frame glass">
-                    <picture>
-                        <source type="image/webp" srcset="images/photo-480.webp 480w, images/photo-720.webp 720w" sizes="(min-width: 900px) 380px, 300px">
-                        <img src="images/photo.jpg" alt="Nishan Maharjan" width="720" height="840" fetchpriority="high" decoding="async">
-                    </picture>
+                <div class="photo-stage">
+                    <img src="images/photo-cutout-720.webp?v=202612101412" srcset="images/photo-cutout-300.webp?v=202612101412 300w, images/photo-cutout-480.webp?v=202612101412 480w, images/photo-cutout-720.webp?v=202612101412 720w" sizes="(min-width: 900px) 380px, 150px" alt="Nishan Maharjan" width="720" height="840" fetchpriority="high" decoding="async">
                 </div>
             </figure>
         </div>
     </section>
 
     <!-- About Section -->
-    <section id="about" class="about">
+    <section id="about" class="section about">
         <div class="container">
-            <div class="section-title">
+            <div class="section-head" data-reveal>
                 <h2>About Me</h2>
                 <p>Get to know me better</p>
             </div>
-            <div class="about-content">
-                <div class="about-image">
-                    <img src="https://images.unsplash.com/photo-1555099962-4199c345e5dd?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="About Me" loading="lazy" decoding="async">
+            <div class="about-card glass" data-reveal>
+                <div class="about-card__media">
+                    <img src="https://images.unsplash.com/photo-1555099962-4199c345e5dd?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="About Me" width="500" height="333" loading="lazy" decoding="async">
                 </div>
-                <div class="about-text">
+                <div class="about-card__body">
                     <h3>I'm Nishan Maharjan</h3>
                     <p>I'm a computer science student with a solid foundation in software development and good knowledge of data science principles. My core technical strength is a strong command of Python, which I leverage for projects involving Artificial Intelligence (AI) and Machine Learning (ML). Most recently that has meant LLM applications built on retrieval-augmented generation, alongside computer vision and NLP.</p>
                     <p>I am a hardworking, collaborative contributor, actively seeking opportunities to apply my technical skills to professional challenges in web development and data analysis.</p>
-                    <div class="info">
-                        <div class="info-item">
-                            <span>Name:</span>
-                            <p>Nishan Maharjan</p>
-                        </div>
-                        <div class="info-item">
-                            <span>Email:</span>
-                            <p>neeshanmaharjan5@gmail.com</p>
-                        </div>
-                        <div class="info-item">
-                            <span>Phone:</span>
-                            <p>+977 9813874000</p>
-                        </div>
-                        <div class="info-item">
-                            <span>Location:</span>
-                            <p>Kirtipur, Kathmandu</p>
-                        </div>
-                    </div>
-                    <a href="files/Nishan-Maharjan-CV.pdf?v=20261210c" class="btn" download="Nishan-Maharjan-CV.pdf">
-                        <i class="fas fa-download"></i> Download CV
+                    <dl class="facts">
+                        <div class="facts__row"><dt>Name:</dt><dd>Nishan Maharjan</dd></div>
+                        <div class="facts__row"><dt>Email:</dt><dd>neeshanmaharjan5@gmail.com</dd></div>
+                        <div class="facts__row"><dt>Phone:</dt><dd>+977 9813874000</dd></div>
+                        <div class="facts__row"><dt>Location:</dt><dd>Kirtipur, Kathmandu</dd></div>
+                    </dl>
+                    <a href="files/Nishan-Maharjan-CV.pdf?v=20261210c" class="btn btn--primary" download="Nishan-Maharjan-CV.pdf">
+                        <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+                        Download CV
                     </a>
                 </div>
             </div>
+        </div>
+    </section>
+
+    <!-- Experience Section (entries exactly as on the CV) -->
+    <section id="experience" class="section experience">
+        <div class="container">
+            <div class="section-head" data-reveal>
+                <h2>Experience</h2>
+                <p>Work and training</p>
+            </div>
+            <ol class="timeline" role="list">
+                <li class="timeline__item is-current" data-reveal style="--i:0">
+                    <span class="timeline__node" aria-hidden="true"><svg class="icon"><use href="#i-briefcase"/></svg></span>
+                    <article class="timeline__card glass">
+                        <p class="timeline__when">Sept 2026 – Present</p>
+                        <h3 class="timeline__title">AI &amp; Data Engineering Intern</h3>
+                        <p class="timeline__org">BlackRoot Technologies Pvt. Ltd. <span class="timeline__place">· Lalitpur (Remote)</span></p>
+                        <p class="timeline__desc">AI Research &amp; Engineering team: dataset annotation and engineering, data preparation for AI agents, model evaluation, and fine-tuning of small language models.</p>
+                    </article>
+                </li>
+                <li class="timeline__item" data-reveal style="--i:1">
+                    <span class="timeline__node" aria-hidden="true"><svg class="icon"><use href="#i-book"/></svg></span>
+                    <article class="timeline__card glass">
+                        <p class="timeline__when">2026</p>
+                        <h3 class="timeline__title">AI and Data Science Training</h3>
+                        <p class="timeline__org">Techaxis <span class="timeline__place">· 3 months</span></p>
+                    </article>
+                </li>
+            </ol>
         </div>
     </section>
 
@@ -184,6 +208,15 @@
                 <h2>My Projects</h2>
                 <p>Some of my recent work</p>
             </div>
+            <fieldset class="segmented" data-reveal>
+                <legend class="sr-only">Filter projects</legend>
+                <span class="segmented__thumb" aria-hidden="true"></span>
+                <label><input type="radio" name="project-filter" value="all" checked><span>All</span></label>
+                <label><input type="radio" name="project-filter" value="ai"><span>AI &amp; ML</span></label>
+                <label><input type="radio" name="project-filter" value="web"><span>Web</span></label>
+                <label><input type="radio" name="project-filter" value="data"><span>Data</span></label>
+            </fieldset>
+            <p class="sr-only" id="project-count" role="status"></p>
             <ul class="projects-grid" role="list">
                 <!-- Projects will be loaded by JavaScript -->
             </ul>
@@ -191,125 +224,186 @@
     </section>
 
     <!-- Skills Section -->
-    <section id="services" class="services">
+    <section id="services" class="section skills">
         <div class="container">
-            <div class="section-title">
+            <div class="section-head" data-reveal>
                 <h2>My Skills</h2>
                 <p>What I'm good at</p>
             </div>
-            <div class="services-content">
-                <div class="service">
-                    <i class="fas fa-brain"></i>
-                    <h3>AI &amp; Machine Learning</h3>
-                    <p>PyTorch, Hugging Face Transformers (DistilBERT fine-tuning), Sentence-BERT, YOLOv8 custom object detection, ByteTrack, OpenCV, EasyOCR, scikit-learn, retrieval-augmented generation (RAG), cross-encoder reranking, Groq and Ollama (hosted and local LLMs), model evaluation (mAP, QWK, precision/recall/F1).</p>
-                </div>
-                <div class="service">
-                    <i class="fas fa-server"></i>
-                    <h3>Backend &amp; APIs</h3>
-                    <p>FastAPI, Flask, PostgreSQL, MongoDB, REST API design, JWT auth, OAuth.</p>
-                </div>
-                <div class="service">
-                    <i class="fas fa-chart-line"></i>
-                    <h3>Data &amp; Analysis</h3>
-                    <p>Pandas, NumPy, Matplotlib, Seaborn, Plotly, Jupyter, Google Colab.</p>
-                </div>
-                <div class="service">
-                    <i class="fas fa-code"></i>
-                    <h3>Frontend &amp; Tools</h3>
-                    <p>React (Vite), JavaScript, HTML/CSS, Figma, Git, Docker, pytest, GitHub Actions, ffmpeg.</p>
-                </div>
+            <div class="skills-grid">
+                <article class="skill-group skill-group--wide glass" data-reveal style="--i:0">
+                    <div class="skill-group__head">
+                        <span class="icon-tile icon-tile--sm" aria-hidden="true"><svg class="icon"><use href="#i-cpu"/></svg></span>
+                        <h3>AI &amp; Machine Learning</h3>
+                    </div>
+                    <ul class="chips chips--skills" role="list">
+                        <li class="chip">PyTorch</li>
+                        <li class="chip">Hugging Face Transformers (DistilBERT fine-tuning)</li>
+                        <li class="chip">Sentence-BERT</li>
+                        <li class="chip">YOLOv8 custom object detection</li>
+                        <li class="chip">ByteTrack</li>
+                        <li class="chip">OpenCV</li>
+                        <li class="chip">EasyOCR</li>
+                        <li class="chip">scikit-learn</li>
+                        <li class="chip">retrieval-augmented generation (RAG)</li>
+                        <li class="chip">cross-encoder reranking</li>
+                        <li class="chip">Groq and Ollama (hosted and local LLMs)</li>
+                        <li class="chip">model evaluation (mAP, QWK, precision/recall/F1)</li>
+                    </ul>
+                </article>
+                <article class="skill-group glass" data-reveal style="--i:1">
+                    <div class="skill-group__head">
+                        <span class="icon-tile icon-tile--sm" aria-hidden="true"><svg class="icon"><use href="#i-server"/></svg></span>
+                        <h3>Backend &amp; APIs</h3>
+                    </div>
+                    <ul class="chips chips--skills" role="list">
+                        <li class="chip">FastAPI</li>
+                        <li class="chip">Flask</li>
+                        <li class="chip">PostgreSQL</li>
+                        <li class="chip">MongoDB</li>
+                        <li class="chip">REST API design</li>
+                        <li class="chip">JWT auth</li>
+                        <li class="chip">OAuth</li>
+                    </ul>
+                </article>
+                <article class="skill-group glass" data-reveal style="--i:2">
+                    <div class="skill-group__head">
+                        <span class="icon-tile icon-tile--sm" aria-hidden="true"><svg class="icon"><use href="#i-chart"/></svg></span>
+                        <h3>Data &amp; Analysis</h3>
+                    </div>
+                    <ul class="chips chips--skills" role="list">
+                        <li class="chip">Pandas</li>
+                        <li class="chip">NumPy</li>
+                        <li class="chip">Matplotlib</li>
+                        <li class="chip">Seaborn</li>
+                        <li class="chip">Plotly</li>
+                        <li class="chip">Jupyter</li>
+                        <li class="chip">Google Colab</li>
+                    </ul>
+                </article>
+                <article class="skill-group glass" data-reveal style="--i:3">
+                    <div class="skill-group__head">
+                        <span class="icon-tile icon-tile--sm" aria-hidden="true"><svg class="icon"><use href="#i-code"/></svg></span>
+                        <h3>Frontend &amp; Tools</h3>
+                    </div>
+                    <ul class="chips chips--skills" role="list">
+                        <li class="chip">React (Vite)</li>
+                        <li class="chip">JavaScript</li>
+                        <li class="chip">HTML/CSS</li>
+                        <li class="chip">Figma</li>
+                        <li class="chip">Git</li>
+                        <li class="chip">Docker</li>
+                        <li class="chip">pytest</li>
+                        <li class="chip">GitHub Actions</li>
+                        <li class="chip">ffmpeg</li>
+                    </ul>
+                </article>
             </div>
         </div>
     </section>
 
     <!-- Education Section -->
-    <section id="education">
-    <div class="container">
-        <div class="section-title">
-            <h2>Education</h2>
-            <p>My academic journey</p>
+    <section id="education" class="section education">
+        <div class="container">
+            <div class="section-head" data-reveal>
+                <h2>Education</h2>
+                <p>My academic journey</p>
+            </div>
+            <ol class="edu-grid" role="list">
+                <li class="edu-card glass" data-reveal style="--i:0">
+                    <div class="edu-card__top">
+                        <span class="icon-tile icon-tile--sm" aria-hidden="true"><svg class="icon"><use href="#i-cap"/></svg></span>
+                        <span class="edu-card__year">2023 – Present</span>
+                    </div>
+                    <h3 class="edu-card__degree">Bachelor of Computer Science</h3>
+                    <p class="edu-card__school">IIMS College, Kathmandu</p>
+                    <p class="edu-card__affiliation">Affiliated to Taylor's University, Malaysia</p>
+                    <p class="edu-card__desc">Currently pursuing a bachelor's degree with a focus on software development, AI/ML, and data science principles.</p>
+                </li>
+                <li class="edu-card glass" data-reveal style="--i:1">
+                    <div class="edu-card__top">
+                        <span class="icon-tile icon-tile--sm" aria-hidden="true"><svg class="icon"><use href="#i-book"/></svg></span>
+                        <span class="edu-card__year">2021 – 2023</span>
+                    </div>
+                    <h3 class="edu-card__degree">+2 in Science</h3>
+                    <p class="edu-card__school">Trinity International College, Kathmandu</p>
+                    <p class="edu-card__desc">Completed higher secondary education with a focus on science and mathematics, building a foundation for computer science studies.</p>
+                </li>
+                <li class="edu-card glass" data-reveal style="--i:2">
+                    <div class="edu-card__top">
+                        <span class="icon-tile icon-tile--sm" aria-hidden="true"><svg class="icon"><use href="#i-book"/></svg></span>
+                        <span class="edu-card__year">2014 – 2021</span>
+                    </div>
+                    <h3 class="edu-card__degree">School Leaving Certificate (SLC/SEE)</h3>
+                    <p class="edu-card__school">Nepal APF School, Kathmandu</p>
+                    <p class="edu-card__desc">Completed basic schooling with distinction, developing foundational knowledge in science and technology.</p>
+                </li>
+            </ol>
         </div>
-
-        <div class="education-timeline">
-            <div class="education-item">
-                <span class="education-year">2023 – Present</span>
-                <h3 class="education-degree">Bachelor of Computer Science</h3>
-                <h4 class="education-school">IIMS College, Kathmandu</h4>
-                <div class="education-affiliation">Affiliated to Taylor's University, Malaysia</div>
-                <p class="education-description">
-                    Currently pursuing a bachelor's degree with a focus on software development, AI/ML, and data science principles.
-                </p>
-            </div>
-
-            <div class="education-item">
-                <span class="education-year">2021 – 2023</span>
-                <h3 class="education-degree">+2 in Science</h3>
-                <h4 class="education-school">Trinity International College, Kathmandu</h4>
-                <p class="education-description">
-                    Completed higher secondary education with a focus on science and mathematics, building a foundation for computer science studies.
-                </p>
-            </div>
-
-            <div class="education-item">
-                <span class="education-year">2014 – 2021</span>
-                <h3 class="education-degree">School Leaving Certificate (SLC/SEE)</h3>
-                <h4 class="education-school">Nepal APF School, Kathmandu</h4>
-                <p class="education-description">
-                    Completed basic schooling with distinction, developing foundational knowledge in science and technology.
-                </p>
-            </div>
-        </div>
-    </div>
-</section>
+    </section>
 
     <!-- Contact Section -->
-    <section id="contact" class="contact">
+    <section id="contact" class="section contact">
         <div class="container">
-            <div class="section-title">
+            <div class="section-head" data-reveal>
                 <h2>Contact Me</h2>
                 <p>Get in touch</p>
             </div>
-            <div class="contact-content">
-                <div class="contact-info">
-                    <div class="info-item">
-                        <i class="fas fa-map-marker-alt"></i>
+            <div class="contact-grid">
+                <ul class="contact-list glass" role="list" data-reveal style="--i:0">
+                    <li class="contact-item">
+                        <span class="icon-tile icon-tile--sm" aria-hidden="true"><svg class="icon"><use href="#i-pin"/></svg></span>
                         <div>
                             <h3>Location</h3>
                             <p>Kirtipur, Kathmandu, Nepal</p>
                         </div>
-                    </div>
-                    <div class="info-item">
-                        <i class="fas fa-envelope"></i>
+                    </li>
+                    <li class="contact-item">
+                        <span class="icon-tile icon-tile--sm" aria-hidden="true"><svg class="icon"><use href="#i-mail"/></svg></span>
                         <div>
                             <h3>Email</h3>
                             <p><a href="mailto:neeshanmaharjan5@gmail.com">neeshanmaharjan5@gmail.com</a></p>
                         </div>
-                    </div>
-                    <div class="info-item">
-                        <i class="fas fa-phone"></i>
+                    </li>
+                    <li class="contact-item">
+                        <span class="icon-tile icon-tile--sm" aria-hidden="true"><svg class="icon"><use href="#i-phone"/></svg></span>
                         <div>
                             <h3>Phone</h3>
                             <p>+977 9813874000</p>
                         </div>
-                    </div>
-                    <div class="info-item">
-                        <i class="fab fa-github"></i>
+                    </li>
+                    <li class="contact-item">
+                        <span class="icon-tile icon-tile--sm" aria-hidden="true"><svg class="icon"><use href="#i-github"/></svg></span>
                         <div>
                             <h3>GitHub</h3>
                             <p>github.com/NishanMaharjan5</p>
                         </div>
-                    </div>
+                    </li>
+                </ul>
+                <div class="contact-panel glass" data-reveal style="--i:1">
+                    <form name='submit-to-google-sheet' class="contact-form" id="contactForm">
+                        <div class="field">
+                            <label for="cf-name">Name</label>
+                            <input id="cf-name" type="text" name="Name" placeholder="Your Name" autocomplete="name" required>
+                        </div>
+                        <div class="field">
+                            <label for="cf-email">Email</label>
+                            <input id="cf-email" type="email" name="Email" placeholder="Your Email" autocomplete="email" required>
+                        </div>
+                        <div class="field">
+                            <label for="cf-message">Message</label>
+                            <textarea id="cf-message" name="Message" rows="6" placeholder="Your Message" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn--primary">
+                            Send Message
+                            <svg class="icon" aria-hidden="true"><use href="#i-send"/></svg>
+                        </button>
+                        <p class="contact-direct">Or email me directly at
+                            <a href="mailto:neeshanmaharjan5@gmail.com">neeshanmaharjan5@gmail.com</a>
+                        </p>
+                    </form>
+                    <span id="form-messages" role="status"></span>
                 </div>
-                <form name='submit-to-google-sheet' class="contact-form" id="contactForm">
-                    <input type="text" name="Name" placeholder="Your Name" required>
-                    <input type="email" name="Email" placeholder="Your Email" required>
-                    <textarea name="Message" rows="6" placeholder="Your Message" required></textarea>
-                    <button type="submit" class="btn">Send Message</button>
-                    <p class="contact-direct">Or email me directly at
-                        <a href="mailto:neeshanmaharjan5@gmail.com">neeshanmaharjan5@gmail.com</a>
-                    </p>
-                </form>
-                <span id="form-messages"></span>
             </div>
         </div>
     </section>
@@ -317,13 +411,15 @@
     </main>
 
     <!-- Footer -->
-    <footer>
+    <footer class="site-footer">
         <div class="container">
-            <p>&copy; 2024 Nishan Maharjan. All rights reserved.</p>
-            <div class="social">
-                <a href="https://github.com/NishanMaharjan5" aria-label="GitHub"><i class="fab fa-github"></i></a>
-                <a href="https://www.linkedin.com/in/nishan-maharjan-b92a3b31a/" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
-                <a href="https://www.instagram.com/neeshanx/" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <div class="site-footer__bar glass">
+                <p>&copy; 2024 Nishan Maharjan. All rights reserved.</p>
+                <div class="social">
+                    <a class="icon-btn" href="https://github.com/NishanMaharjan5" aria-label="GitHub"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg></a>
+                    <a class="icon-btn" href="https://www.linkedin.com/in/nishan-maharjan-b92a3b31a/" aria-label="LinkedIn"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg></a>
+                    <a class="icon-btn" href="https://www.instagram.com/neeshanx/" aria-label="Instagram"><svg class="icon" aria-hidden="true"><use href="#i-instagram"/></svg></a>
+                </div>
             </div>
         </div>
     </footer>
@@ -348,12 +444,13 @@
                 <h3 class="sheet__label">Stack</h3>
                 <ul class="chips" role="list"></ul>
                 <p class="sheet__note"></p>
-                <div class="sheet__actions"></div>
             </div>
+            <!-- Action bar pinned to the bottom of the sheet -->
+            <div class="sheet__actions"></div>
         </div>
     </dialog>
 
-    <script src="script.js?v=20261210-r1"></script>
+    <script src="script.js?v=20261210-r2"></script>
     <script>
         const scriptURL = 'https://script.google.com/macros/s/AKfycbyQbGZ1AMf5KpxF1k7mdGsO6mwrZRvnwEXL1oGBTrKVOgUoTHO1DJIQaNm0lOC00dau3A/exec'
         const form = document.forms['submit-to-google-sheet']
