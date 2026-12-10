@@ -138,6 +138,7 @@
     --sc-shade: #F3E6D3;
     --sc-rim: rgba(249, 242, 228, 0.95);
     --sc-shadow: rgba(119, 87, 74, 0.1);
+    --photo-glow: rgba(208, 174, 146, 0.75);
     --seg-thumb: rgba(249, 242, 228, 1.0);
     --field-bg: rgba(249, 242, 228, 0.7);
     --field-border: rgba(119, 87, 74, 0.9);
@@ -195,6 +196,7 @@
     --sc-shade: #1A1512;
     --sc-rim: rgba(119, 87, 74, 0.28);
     --sc-shadow: rgba(10, 8, 7, 0.5);
+    --photo-glow: rgba(168, 131, 108, 0.34);
     --seg-thumb: rgba(208, 174, 146, 0.22);
     --field-bg: rgba(26, 21, 18, 0.5);
     --field-border: rgba(208, 174, 146, 0.75);
@@ -730,24 +732,38 @@ html:not(.js) .motion-toggle { display: none; }
     margin-top: var(--space-6);
 }
 
+/* Hero photo, two treatments while the choice is open (same on phones and desktop;
+   on phones the photo follows the buttons instead of sitting above the name):
+   --cutout  the background-removed figure floating over a soft glow, no frame;
+   --framed  the full photo at its own 3:4 ratio in a rounded glass-edged frame. */
 .hero__photo {
     position: relative;
+    isolation: isolate;
     justify-self: center;
-    width: min(100%, 300px);
     animation: settle var(--dur-slow) var(--ease-spring) both 120ms;
 }
+.hero__photo--cutout { width: min(100%, 400px); }
+.hero__photo--framed { width: min(100%, 340px); }
 @media (min-width: 900px) {
-    .hero__photo { width: min(100%, 380px); justify-self: end; }
+    .hero__photo { justify-self: end; }
+    .hero__photo--framed { width: min(100%, 380px); }
 }
 
-/* Photo in a glass-edged frame: the full photo on desktop, a round face crop on phones
-   (the <picture> in the markup swaps the file). The tint shows only while it loads. */
+.hero__photo--cutout img { width: 100%; height: auto; }
+.hero__photo--cutout::before { /* soft glow behind the figure, kept inside the photo's box */
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(closest-side at 56% 50%, var(--photo-glow) 25%, transparent); /* fades out before every edge */
+}
+
 .photo-stage {
     position: relative;
-    aspect-ratio: 6 / 7;
+    aspect-ratio: 3 / 4;
     border-radius: var(--radius-xl);
     overflow: hidden;
-    background: var(--glass-tint);
+    background: var(--glass-tint); /* shows only while the photo loads */
     box-shadow: var(--shadow-1);
 }
 .photo-stage::after { /* edge and top highlight drawn above the photo */
@@ -765,14 +781,7 @@ html:not(.js) .motion-toggle { display: none; }
     inset: 0;
     width: 100%;
     height: 100%;
-    object-fit: cover;
-}
-
-/* Phones: a small round avatar above the name instead of the large stage. */
-@media (max-width: 899.98px) {
-    .hero__grid { row-gap: var(--space-5); }
-    .hero__photo { order: -1; justify-self: start; width: 120px; }
-    .hero__photo .photo-stage { aspect-ratio: 1; border-radius: 50%; }
+    object-fit: cover; /* same 3:4 ratio as the file, so nothing is cropped */
 }
 
 /* Hero entrance moves but never hides: text paints on the first frame (no opacity fade delaying LCP). */

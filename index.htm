@@ -25,7 +25,7 @@
     <noscript>
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&family=JetBrains+Mono:wght@400..600&display=swap">
     </noscript>
-    <link rel="stylesheet" href="style.css?v=20261210-r5">
+    <link rel="stylesheet" href="style.css?v=20261210-r6">
 </head>
 <body>
     <!-- Icon sprite (Lucide-style strokes) -->
@@ -148,8 +148,8 @@
                         <span class="role">RAG &amp; Computer Vision</span>
                     </span>
                 </p>
-                <p class="hero__tagline" data-rise style="--i:3">I build AI systems and measure whether they actually work.</p>
-                <p class="hero__intro" data-rise style="--i:4">Final-year CS student · Computer Vision, NLP and RAG</p>
+                <p class="hero__tagline" data-rise style="--i:3">Final-year CS student building end-to-end AI systems.</p>
+                <p class="hero__intro" data-rise style="--i:4">Computer Vision · NLP · RAG</p>
                 <div class="hero__actions" data-rise style="--i:5">
                     <a href="#portfolio" class="btn btn--primary">
                         View Projects
@@ -166,14 +166,10 @@
                     <li><a class="icon-btn" href="mailto:neeshanmaharjan5@gmail.com" aria-label="Email"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></a></li>
                 </ul>
             </div>
-            <!-- Photo: the full photo in a framed stage on desktop; on phones a square face crop
-                 shown as a small round avatar above the name (art direction via <picture>). -->
-            <figure class="hero__photo">
+            <!-- Photo, option B: the full photo at its own 3:4 ratio in a rounded frame. -->
+            <figure class="hero__photo hero__photo--framed">
                 <div class="photo-stage">
-                    <picture>
-                        <source media="(max-width: 899.98px)" srcset="images/hero-avatar-240.webp?v=20261210-r5 240w, images/hero-avatar-360.webp?v=20261210-r5 360w" sizes="120px" width="360" height="360">
-                        <img src="images/hero-photo-760.webp?v=20261210-r5" srcset="images/hero-photo-480.webp?v=20261210-r5 480w, images/hero-photo-760.webp?v=20261210-r5 760w" sizes="380px" alt="Nishan Maharjan" width="760" height="887" fetchpriority="high" decoding="async">
-                    </picture>
+                    <img src="images/hero-full-760.webp?v=20261210-r6" srcset="images/hero-full-480.webp?v=20261210-r6 480w, images/hero-full-760.webp?v=20261210-r6 760w" sizes="(min-width: 900px) 380px, min(calc(100vw - 40px), 340px)" alt="Nishan Maharjan" width="760" height="1013" fetchpriority="high" decoding="async">
                 </div>
             </figure>
         </div>
@@ -436,7 +432,7 @@
         </div>
     </dialog>
 
-    <script src="script.js?v=20261210-r5"></script>
+    <script src="script.js?v=20261210-r6"></script>
     <script>
         const scriptURL = 'https://script.google.com/macros/s/AKfycbyQbGZ1AMf5KpxF1k7mdGsO6mwrZRvnwEXL1oGBTrKVOgUoTHO1DJIQaNm0lOC00dau3A/exec'
         const form = document.forms['submit-to-google-sheet']
