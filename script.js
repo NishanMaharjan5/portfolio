@@ -109,20 +109,22 @@ const spring = (() => {
 // ---------- Theme ----------
 function initTheme() {
     const btn = document.querySelector(".theme-toggle");
+    // Option A (light only): the head script locked the theme; the toggle is not needed.
+    if (root.classList.contains("theme-locked")) { btn.remove(); return; }
     const meta = document.querySelector('meta[name="theme-color"]');
     const sync = () => {
-        const dark = root.dataset.theme !== "light";
+        const dark = root.dataset.theme === "dark";
         btn.setAttribute("aria-pressed", String(dark));
-        meta.setAttribute("content", dark ? "#051F20" : "#DAF1DE");
+        meta.setAttribute("content", dark ? "#1A1512" : "#F9F2E4");
     };
     btn.addEventListener("click", () => {
-        root.dataset.theme = root.dataset.theme === "light" ? "dark" : "light";
+        root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
         store("theme", root.dataset.theme);
         sync();
     });
     // Follow the OS setting until the visitor picks a theme themselves.
-    window.matchMedia("(prefers-color-scheme: light)").addEventListener("change", e => {
-        if (!stored("theme")) { root.dataset.theme = e.matches ? "light" : "dark"; sync(); }
+    window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", e => {
+        if (!stored("theme")) { root.dataset.theme = e.matches ? "dark" : "light"; sync(); }
     });
     sync();
 }

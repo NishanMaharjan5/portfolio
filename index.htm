@@ -1,18 +1,21 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Nishan Maharjan | Portfolio</title>
-    <meta name="theme-color" content="#051F20">
-    <!-- Theme + motion preference applied before first paint (no flash of the wrong theme). -->
+    <meta name="theme-color" content="#F9F2E4">
+    <!-- Theme + motion preference applied before first paint (no flash of the wrong theme).
+         LIGHT_ONLY = true  -> option A: cream light theme only, no theme toggle.
+         LIGHT_ONLY = false -> option B: light by default, dark (#1A1512) via the toggle or the OS setting. -->
     <script>
         (function (r) {
-            var t, m;
+            var LIGHT_ONLY = false, t, m;
             try { t = localStorage.getItem('theme'); m = localStorage.getItem('motion'); } catch (e) {}
             r.classList.add('js');
             if (m === 'paused') r.classList.add('motion-paused');
-            r.setAttribute('data-theme', t || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'));
+            if (LIGHT_ONLY) { r.classList.add('theme-locked'); t = 'light'; }
+            r.setAttribute('data-theme', t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
         })(document.documentElement);
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,7 +25,7 @@
     <noscript>
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&family=JetBrains+Mono:wght@400..600&display=swap">
     </noscript>
-    <link rel="stylesheet" href="style.css?v=20261210-r3">
+    <link rel="stylesheet" href="style.css?v=20261210-r4">
 </head>
 <body>
     <!-- Icon sprite (Lucide-style strokes) -->
@@ -57,11 +60,45 @@
 
     <a class="skip-link" href="#main">Skip to content</a>
 
-    <!-- Drifting gradient field behind everything (decorative) -->
+    <!-- Static sculptural background behind everything (decorative): overlapping curved sheets,
+         light along each edge, soft shadow beyond it. Colours come from the --sc-* tokens. -->
     <div class="backdrop" aria-hidden="true">
-        <span class="blob blob--1"></span>
-        <span class="blob blob--2"></span>
-        <span class="blob blob--3"></span>
+        <svg class="sculpt" viewBox="0 0 1440 960" preserveAspectRatio="xMidYMid slice" focusable="false">
+            <defs>
+                <path id="sc-e0" d="M-80 330C120 300 250 170 320 -80"/>
+                <path id="sc-e1" d="M-80 470C220 400 420 180 760 220S1240 420 1520 240"/>
+                <path id="sc-e2" d="M-80 800C260 760 500 560 820 610S1220 820 1520 690"/>
+                <path id="sc-e3" d="M820 1040C980 930 1150 830 1520 840"/>
+                <path id="sc-s0" d="M-80 330C120 300 250 170 320 -80L-80 -80Z"/>
+                <path id="sc-s1" d="M-80 470C220 400 420 180 760 220S1240 420 1520 240L1520 1040L-80 1040Z"/>
+                <path id="sc-s2" d="M-80 800C260 760 500 560 820 610S1220 820 1520 690L1520 1040L-80 1040Z"/>
+                <path id="sc-s3" d="M820 1040C980 930 1150 830 1520 840L1520 1040Z"/>
+                <linearGradient id="sc-g-back" x1="0" y1="0" x2="1" y2="1"><stop class="sc-lit" offset="0"/><stop class="sc-shade" offset="1"/></linearGradient>
+                <linearGradient id="sc-g0" gradientUnits="userSpaceOnUse" x1="260" y1="230" x2="-40" y2="-40"><stop class="sc-mid" offset="0"/><stop class="sc-shade" offset="1"/></linearGradient>
+                <linearGradient id="sc-g1" gradientUnits="userSpaceOnUse" x1="700" y1="220" x2="560" y2="760"><stop class="sc-mid" offset="0"/><stop class="sc-shade" offset="1"/></linearGradient>
+                <linearGradient id="sc-g2" gradientUnits="userSpaceOnUse" x1="800" y1="600" x2="700" y2="1000"><stop class="sc-mid" offset="0"/><stop class="sc-shade" offset="1"/></linearGradient>
+                <linearGradient id="sc-g3" gradientUnits="userSpaceOnUse" x1="1150" y1="850" x2="1250" y2="1040"><stop class="sc-mid" offset="0"/><stop class="sc-shade" offset="1"/></linearGradient>
+                <clipPath id="sc-c0"><use href="#sc-s0"/></clipPath>
+                <clipPath id="sc-c1"><use href="#sc-s1"/></clipPath>
+                <clipPath id="sc-c2"><use href="#sc-s2"/></clipPath>
+                <clipPath id="sc-c3"><use href="#sc-s3"/></clipPath>
+                <filter id="sc-soft" x="-10%" y="-40%" width="120%" height="180%"><feGaussianBlur stdDeviation="26"/></filter>
+                <filter id="sc-glow" x="-10%" y="-40%" width="120%" height="180%"><feGaussianBlur stdDeviation="9"/></filter>
+            </defs>
+            <rect x="-80" y="-80" width="1600" height="1120" fill="url(#sc-g-back)"/>
+            <use class="sc-shadow" href="#sc-e0" transform="translate(16 12)" filter="url(#sc-soft)"/>
+            <use href="#sc-s0" fill="url(#sc-g0)"/>
+            <use class="sc-rim" href="#sc-e0" clip-path="url(#sc-c0)" filter="url(#sc-glow)"/>
+            <use class="sc-shadow" href="#sc-e1" transform="translate(0 -18)" filter="url(#sc-soft)"/>
+            <use href="#sc-s1" fill="url(#sc-g1)"/>
+            <use class="sc-rim" href="#sc-e1" clip-path="url(#sc-c1)" filter="url(#sc-glow)"/>
+            <use class="sc-shadow" href="#sc-e2" transform="translate(0 -18)" filter="url(#sc-soft)"/>
+            <use href="#sc-s2" fill="url(#sc-g2)"/>
+            <use class="sc-rim" href="#sc-e2" clip-path="url(#sc-c2)" filter="url(#sc-glow)"/>
+            <use class="sc-shadow" href="#sc-e3" transform="translate(-10 -16)" filter="url(#sc-soft)"/>
+            <use href="#sc-s3" fill="url(#sc-g3)"/>
+            <use class="sc-rim" href="#sc-e3" clip-path="url(#sc-c3)" filter="url(#sc-glow)"/>
+        </svg>
     </div>
 
     <!-- Navigation: floating glass pill -->
@@ -79,7 +116,7 @@
                 </ul>
             </div>
             <div class="nav__actions">
-                <button class="icon-btn theme-toggle" type="button" aria-label="Dark mode" aria-pressed="true">
+                <button class="icon-btn theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false">
                     <svg class="icon icon--sun" aria-hidden="true"><use href="#i-sun"/></svg>
                     <svg class="icon icon--moon" aria-hidden="true"><use href="#i-moon"/></svg>
                 </button>
@@ -148,11 +185,6 @@
                 <p>Get to know me better</p>
             </div>
             <div class="about-card glass" data-reveal>
-                <div class="about-card__media">
-                    <div class="photo-stage">
-                        <img src="images/photo-cutout-480.webp?v=202612101412" srcset="images/photo-cutout-300.webp?v=202612101412 300w, images/photo-cutout-480.webp?v=202612101412 480w, images/photo-cutout-720.webp?v=202612101412 720w" sizes="(min-width: 900px) 420px, 320px" alt="" width="720" height="840" loading="lazy" decoding="async">
-                    </div>
-                </div>
                 <div class="about-card__body">
                     <h3>I'm Nishan Maharjan</h3>
                     <p>I'm a computer science student with a solid foundation in software development and good knowledge of data science principles. My core technical strength is a strong command of Python, which I leverage for projects involving Artificial Intelligence (AI) and Machine Learning (ML). Most recently that has meant LLM applications built on retrieval-augmented generation, alongside computer vision and NLP.</p>
@@ -402,7 +434,7 @@
         </div>
     </dialog>
 
-    <script src="script.js?v=20261210-r3"></script>
+    <script src="script.js?v=20261210-r4"></script>
     <script>
         const scriptURL = 'https://script.google.com/macros/s/AKfycbyQbGZ1AMf5KpxF1k7mdGsO6mwrZRvnwEXL1oGBTrKVOgUoTHO1DJIQaNm0lOC00dau3A/exec'
         const form = document.forms['submit-to-google-sheet']
