@@ -1,255 +1,478 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Nishan Maharjan | Portfolio</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap">
-    <link rel="stylesheet" href="style.css">
+    <meta name="theme-color" content="#F9F2E4">
+    <!-- Theme + motion preference applied before first paint (no flash of the wrong theme).
+         Light by default, dark (#1A1512) via the toggle or the OS setting. -->
+    <script>
+        (function (r) {
+            var t, m;
+            try { t = localStorage.getItem('theme'); m = localStorage.getItem('motion'); } catch (e) {}
+            r.classList.add('js');
+            if (m === 'paused') r.classList.add('motion-paused');
+            r.setAttribute('data-theme', t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+        })(document.documentElement);
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Fonts load without blocking first paint; metric-matched fallbacks in style.css keep layout stable. -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&family=JetBrains+Mono:wght@400..600&display=swap" media="print" onload="this.media='all'">
+    <noscript>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&family=JetBrains+Mono:wght@400..600&display=swap">
+    </noscript>
+    <link rel="stylesheet" href="style.css?v=20261212-r22">
 </head>
 <body>
-    <!-- Navigation -->
-    <nav class="navbar">
-        <div class="container">
-            <a href="#" class="logo">Nishan</a>
-            <div class="nav-links">
-                <a href="#home">Home</a>
-                <a href="#about">About</a>
-                <a href="#education">Education</a>
-                <a href="#services">Skills</a>
-                <a href="#portfolio">Projects</a>
-                <a href="#contact">Contact</a>
+    <!-- Icon sprite (Lucide-style strokes) -->
+    <svg class="sprite" aria-hidden="true" focusable="false">
+        <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-17.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+        <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+        <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+        <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+        <symbol id="i-pause" viewBox="0 0 24 24"><rect x="7" y="5" width="3.5" height="14" rx="1"/><rect x="13.5" y="5" width="3.5" height="14" rx="1"/></symbol>
+        <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></symbol>
+        <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14m-6-7 7 7-7 7"/></symbol>
+        <symbol id="i-file-text" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M10 9H8m8 4H8m8 4H8"/></symbol>
+        <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4m4-5 5 5 5-5m-5 5V3"/></symbol>
+        <symbol id="i-send" viewBox="0 0 24 24"><path d="M14.54 21.69a.5.5 0 0 0 .94-.03l6.5-19a.5.5 0 0 0-.64-.63l-19 6.5a.5.5 0 0 0-.02.93l7.93 3.18a2 2 0 0 1 1.11 1.11ZM21.85 2.15 10.91 13.09"/></symbol>
+        <symbol id="i-github" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65S8.93 17.38 9 18v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></symbol>
+        <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6Z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></symbol>
+        <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37Zm1.5-4.87h.01"/></symbol>
+        <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+        <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 5-5.54 10.19-7.4 11.8a1 1 0 0 1-1.2 0C9.54 20.19 4 15 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
+        <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M15 2v2m0 16v2M2 15h2M2 9h2m16 6h2m-2-6h2M9 2v2m0 16v2"/></symbol>
+        <symbol id="i-server" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><path d="M6 6h.01M6 18h.01"/></symbol>
+        <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="m19 9-5 5-4-4-3 3"/></symbol>
+        <symbol id="i-code" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></symbol>
+        <!-- project icons -->
+        <symbol id="i-messages" viewBox="0 0 24 24"><path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2Z"/><path d="M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1"/></symbol>
+        <symbol id="i-ball" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m12 7.5 4.3 3.1-1.6 5h-5.4l-1.6-5ZM12 7.5V2.5m4.3 8.1 4.6-1.5m-6.2 6.5 2.8 3.9m-8.2-3.9-2.8 3.9m1.2-10.4L3.1 9.1"/></symbol>
+        <symbol id="i-cap" viewBox="0 0 24 24"><path d="M21.42 10.92a1 1 0 0 0-.02-1.84L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.83l8.57 3.91a2 2 0 0 0 1.66 0ZM22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></symbol>
+        <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8m4 1.5v-11"/></symbol>
+        <symbol id="i-pie" viewBox="0 0 24 24"><path d="M21 12c.55 0 1-.45.95-1A10 10 0 0 0 13 2.05c-.55-.06-1 .4-1 .95v8a1 1 0 0 0 1 1Z"/><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/></symbol>
+        <!-- Hero figure blend filters (used by the hero--fx-* classes; sRGB maths, per theme) -->
+        <filter id="fx-tone-light" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="linear" slope="0.9184" intercept="0.0548"/><feFuncG type="linear" slope="0.9184" intercept="0.0548"/><feFuncB type="linear" slope="0.9184" intercept="0.0548"/></feComponentTransfer></filter>
+        <filter id="fx-tone-dark" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="linear" slope="0.9044" intercept="0.044"/><feFuncG type="linear" slope="0.9044" intercept="0.044"/><feFuncB type="linear" slope="0.9044" intercept="0.044"/></feComponentTransfer></filter>
+        <filter id="fx-feather" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="0.7" result="a"/><feComposite in="SourceGraphic" in2="a" operator="in"/></filter>
+    </svg>
+
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- Static sculptural background behind everything (decorative): overlapping curved sheets,
+         light along each edge, soft shadow beyond it. Colours come from the --sc-* tokens. -->
+    <div class="backdrop" aria-hidden="true">
+        <svg class="sculpt" viewBox="0 0 1440 960" preserveAspectRatio="xMidYMid slice" focusable="false">
+            <defs>
+                <path id="sc-e0" d="M-80 330C120 300 250 170 320 -80"/>
+                <path id="sc-e1" d="M-80 470C220 400 420 180 760 220S1240 420 1520 240"/>
+                <path id="sc-e2" d="M-80 800C260 760 500 560 820 610S1220 820 1520 690"/>
+                <path id="sc-e3" d="M820 1040C980 930 1150 830 1520 840"/>
+                <path id="sc-s0" d="M-80 330C120 300 250 170 320 -80L-80 -80Z"/>
+                <path id="sc-s1" d="M-80 470C220 400 420 180 760 220S1240 420 1520 240L1520 1040L-80 1040Z"/>
+                <path id="sc-s2" d="M-80 800C260 760 500 560 820 610S1220 820 1520 690L1520 1040L-80 1040Z"/>
+                <path id="sc-s3" d="M820 1040C980 930 1150 830 1520 840L1520 1040Z"/>
+                <linearGradient id="sc-g-back" x1="0" y1="0" x2="1" y2="1"><stop class="sc-lit" offset="0"/><stop class="sc-shade" offset="1"/></linearGradient>
+                <linearGradient id="sc-g0" gradientUnits="userSpaceOnUse" x1="260" y1="230" x2="-40" y2="-40"><stop class="sc-mid" offset="0"/><stop class="sc-shade" offset="1"/></linearGradient>
+                <linearGradient id="sc-g1" gradientUnits="userSpaceOnUse" x1="700" y1="220" x2="560" y2="760"><stop class="sc-mid" offset="0"/><stop class="sc-shade" offset="1"/></linearGradient>
+                <linearGradient id="sc-g2" gradientUnits="userSpaceOnUse" x1="800" y1="600" x2="700" y2="1000"><stop class="sc-mid" offset="0"/><stop class="sc-shade" offset="1"/></linearGradient>
+                <linearGradient id="sc-g3" gradientUnits="userSpaceOnUse" x1="1150" y1="850" x2="1250" y2="1040"><stop class="sc-mid" offset="0"/><stop class="sc-shade" offset="1"/></linearGradient>
+                <clipPath id="sc-c0"><use href="#sc-s0"/></clipPath>
+                <clipPath id="sc-c1"><use href="#sc-s1"/></clipPath>
+                <clipPath id="sc-c2"><use href="#sc-s2"/></clipPath>
+                <clipPath id="sc-c3"><use href="#sc-s3"/></clipPath>
+                <filter id="sc-soft" x="-10%" y="-40%" width="120%" height="180%"><feGaussianBlur stdDeviation="26"/></filter>
+                <filter id="sc-glow" x="-10%" y="-40%" width="120%" height="180%"><feGaussianBlur stdDeviation="9"/></filter>
+            </defs>
+            <rect x="-80" y="-80" width="1600" height="1120" fill="url(#sc-g-back)"/>
+            <use class="sc-shadow" href="#sc-e0" transform="translate(16 12)" filter="url(#sc-soft)"/>
+            <use href="#sc-s0" fill="url(#sc-g0)"/>
+            <use class="sc-rim" href="#sc-e0" clip-path="url(#sc-c0)" filter="url(#sc-glow)"/>
+            <use class="sc-shadow" href="#sc-e1" transform="translate(0 -18)" filter="url(#sc-soft)"/>
+            <use href="#sc-s1" fill="url(#sc-g1)"/>
+            <use class="sc-rim" href="#sc-e1" clip-path="url(#sc-c1)" filter="url(#sc-glow)"/>
+            <use class="sc-shadow" href="#sc-e2" transform="translate(0 -18)" filter="url(#sc-soft)"/>
+            <use href="#sc-s2" fill="url(#sc-g2)"/>
+            <use class="sc-rim" href="#sc-e2" clip-path="url(#sc-c2)" filter="url(#sc-glow)"/>
+            <use class="sc-shadow" href="#sc-e3" transform="translate(-10 -16)" filter="url(#sc-soft)"/>
+            <use href="#sc-s3" fill="url(#sc-g3)"/>
+            <use class="sc-rim" href="#sc-e3" clip-path="url(#sc-c3)" filter="url(#sc-glow)"/>
+        </svg>
+    </div>
+
+    <!-- Navigation: floating glass pill -->
+    <header class="site-header">
+        <nav class="nav" aria-label="Primary">
+            <a href="#home" class="nav__brand">Nishan</a>
+            <div class="nav__track" id="nav-menu">
+                <span class="nav__indicator" aria-hidden="true"></span>
+                <ul class="nav__links">
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#portfolio">Projects</a></li>
+                    <li><a href="#highlights">Highlights</a></li>
+                    <li><a href="#skills">Skills</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
             </div>
-            <button class="menu-btn">
-                <i class="fas fa-bars"></i>
-            </button>
-        </div>
-    </nav>
+            <div class="nav__actions">
+                <a class="icon-btn" href="files/Nishan-Maharjan-CV.pdf?v=20261211a" download="Nishan-Maharjan-CV.pdf" aria-label="Download CV" title="Download CV">
+                    <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+                </a>
+                <button class="icon-btn theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false">
+                    <svg class="icon icon--sun" aria-hidden="true"><use href="#i-sun"/></svg>
+                    <svg class="icon icon--moon" aria-hidden="true"><use href="#i-moon"/></svg>
+                </button>
+                <button class="icon-btn nav__menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-menu">
+                    <svg class="icon icon--menu" aria-hidden="true"><use href="#i-menu"/></svg>
+                    <svg class="icon icon--close" aria-hidden="true"><use href="#i-x"/></svg>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main" tabindex="-1">
 
     <!-- Home Section -->
-    <section id="home" class="home">
+    <section id="home" class="hero hero--fx-tone hero--fx-contact hero--fx-curve hero--fx-feather">
         <div class="container">
-            <div class="home-content">
-                <div class="text">
-                    <h4>Hello, I'm</h4>
-                    <h1>Nishan <span>Maharjan</span></h1>
-                    <h3>Final-year CS student training and shipping AI systems</h3>
-                    <p>Computer vision, NLP, LLM applications and retrieval-augmented generation, and the full stack around them.</p>
-                    <div class="buttons">
-                        <a href="#portfolio" class="btn">View My Work</a>
-                        <a href="#contact" class="btn secondary">Contact Me</a>
-                    </div>
-                    <div class="social">
-                        <a href="https://github.com/NishanMaharjan5"><i class="fab fa-github"></i></a>
-                        <a href="https://www.linkedin.com/in/nishan-maharjan-b92a3b31a/"><i class="fab fa-linkedin"></i></a>
-                        <a href="https://www.instagram.com/neeshanx/"><i class="fab fa-instagram"></i></a>
-                    </div>
+            <div class="hero__copy">
+                <p class="hero__eyebrow" data-rise style="--i:0">Hello, I'm</p>
+                <h1 class="hero__name" data-rise style="--i:1">Nishan <span>Maharjan</span></h1>
+                <p class="hero__role" data-rise style="--i:2">
+                    <span class="sr-only">AI Engineer, Data Scientist, RAG &amp; Computer Vision</span>
+                    <button class="motion-toggle" type="button" aria-label="Pause animations" aria-pressed="false">
+                        <svg class="icon icon--pause" aria-hidden="true"><use href="#i-pause"/></svg>
+                        <svg class="icon icon--play" aria-hidden="true"><use href="#i-play"/></svg>
+                    </button>
+                    <span class="role-rotator" aria-hidden="true">
+                        <span class="role is-active">AI Engineer</span>
+                        <span class="role">Data Scientist</span>
+                        <span class="role">RAG &amp; Computer Vision</span>
+                    </span>
+                </p>
+                <p class="hero__tagline" data-rise style="--i:3">Final-year CS student building end-to-end AI systems.</p>
+                <p class="hero__intro" data-rise style="--i:4">Computer vision, NLP, LLM applications and retrieval-augmented generation, and the full stack around them.</p>
+                <div class="hero__actions" data-rise style="--i:5">
+                    <a href="#portfolio" class="btn btn--primary">
+                        View Projects
+                        <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+                    </a>
+                    <a href="files/Nishan-Maharjan-CV.pdf?v=20261211a" class="btn btn--glass" target="_blank" rel="noopener">
+                        <svg class="icon" aria-hidden="true"><use href="#i-file-text"/></svg>
+                        View CV<span class="sr-only"> (opens in a new tab)</span>
+                    </a>
                 </div>
-                <div class="image">
-                    <img src="images/photo.jpg" alt="Nishan Maharjan">
-                </div>
+                <ul class="hero__social" data-rise style="--i:6">
+                    <li><a class="icon-btn" href="https://github.com/NishanMaharjan5" aria-label="GitHub"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg></a></li>
+                    <li><a class="icon-btn" href="https://www.linkedin.com/in/nishan-maharjan-b92a3b31a/" aria-label="LinkedIn"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg></a></li>
+                    <li><a class="icon-btn" href="mailto:neeshanmaharjan5@gmail.com" aria-label="Email"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></a></li>
+                </ul>
             </div>
+        </div>
+        <!-- Portrait: background-removed cut-out on the right, anchored to the bottom of the hero
+             (which crops it). Hidden below 1024px, where there is no room beside the name. Lazy, so phones never download it. -->
+        <figure class="hero__figure">
+            <img src="images/hero-figure-400.webp" srcset="images/hero-figure-240.webp 240w, images/hero-figure-400.webp 400w, images/hero-figure-479.webp 479w" sizes="(min-width: 1024px) 400px, 240px" width="479" height="901" alt="Nishan Maharjan in a dark suit and sunglasses" loading="lazy" decoding="async" draggable="false">
+        </figure>
+        <!-- hero--fx-curve: the backdrop's bottom-right sheet drawn again in front of the figure. Fixed to the
+             viewport like the backdrop, so it lines up with it exactly; the hero clips it. -->
+        <div class="hero__front" aria-hidden="true">
+            <svg class="sculpt" viewBox="0 0 1440 960" preserveAspectRatio="xMidYMid slice" focusable="false">
+                <use href="#sc-s3" fill="url(#sc-g3)"/>
+                <use class="sc-rim" href="#sc-e3" clip-path="url(#sc-c3)" filter="url(#sc-glow)"/>
+            </svg>
         </div>
     </section>
 
     <!-- About Section -->
-    <section id="about" class="about">
+    <section id="about" class="section about">
         <div class="container">
-            <div class="section-title">
+            <div class="section-head" data-reveal>
                 <h2>About Me</h2>
                 <p>Get to know me better</p>
             </div>
-            <div class="about-content">
-                <div class="about-image">
-                    <img src="https://images.unsplash.com/photo-1555099962-4199c345e5dd?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="About Me">
-                </div>
-                <div class="about-text">
+            <div class="about-card glass" data-reveal>
+                <div class="about-card__body">
                     <h3>I'm Nishan Maharjan</h3>
                     <p>I'm a computer science student with a solid foundation in software development and good knowledge of data science principles. My core technical strength is a strong command of Python, which I leverage for projects involving Artificial Intelligence (AI) and Machine Learning (ML). Most recently that has meant LLM applications built on retrieval-augmented generation, alongside computer vision and NLP.</p>
-                    <p>I am a hardworking, collaborative contributor, actively seeking opportunities to apply my technical skills to professional challenges in web development and data analysis.</p>
-                    <div class="info">
-                        <div class="info-item">
-                            <span>Name:</span>
-                            <p>Nishan Maharjan</p>
-                        </div>
-                        <div class="info-item">
-                            <span>Email:</span>
-                            <p>neeshanmaharjan5@gmail.com</p>
-                        </div>
-                        <div class="info-item">
-                            <span>Phone:</span>
-                            <p>+977 9813874000</p>
-                        </div>
-                        <div class="info-item">
-                            <span>Location:</span>
-                            <p>Kirtipur, Kathmandu</p>
-                        </div>
-                    </div>
-                    <a href="files/Nishan-Maharjan-CV.pdf?v=20261211a" class="btn" download="Nishan-Maharjan-CV.pdf">
-                        <i class="fas fa-download"></i> Download CV
+                    <p>I am a hardworking, collaborative contributor, actively seeking opportunities to apply my technical skills to professional challenges in AI and machine learning engineering.</p>
+                    <dl class="facts">
+                        <div class="facts__row"><dt>Name:</dt><dd>Nishan Maharjan</dd></div>
+                        <div class="facts__row"><dt>Email:</dt><dd>neeshanmaharjan5@gmail.com</dd></div>
+                        <div class="facts__row"><dt>Location:</dt><dd>Kirtipur, Kathmandu</dd></div>
+                    </dl>
+                    <a href="files/Nishan-Maharjan-CV.pdf?v=20261211a" class="btn btn--primary" target="_blank" rel="noopener">
+                        <svg class="icon" aria-hidden="true"><use href="#i-file-text"/></svg>
+                        View CV<span class="sr-only"> (opens in a new tab)</span>
                     </a>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Education Section -->
-    <section id="education">
-    <div class="container">
-        <div class="section-title">
-            <h2>Education</h2>
-            <p>My academic journey</p>
-        </div>
-        
-        <div class="education-timeline">
-            <div class="education-item">
-                <span class="education-year">2023 – Present</span>
-                <h3 class="education-degree">Bachelor of Computer Science</h3>
-                <h4 class="education-school">IIMS College, Kathmandu</h4>
-                <div class="education-affiliation">Affiliated to Taylor's University, Malaysia</div>
-                <p class="education-description">
-                    Currently pursuing a bachelor's degree with a focus on software development, AI/ML, and data science principles.
-                </p>
-            </div>
-            
-            <div class="education-item">
-                <span class="education-year">2021 – 2023</span>
-                <h3 class="education-degree">+2 in Science</h3>
-                <h4 class="education-school">Trinity International College, Kathmandu</h4>
-                <p class="education-description">
-                    Completed higher secondary education with a focus on science and mathematics, building a foundation for computer science studies.
-                </p>
-            </div>
-            
-            <div class="education-item">
-                <span class="education-year">2014 – 2021</span>
-                <h3 class="education-degree">School Leaving Certificate (SLC/SEE)</h3>
-                <h4 class="education-school">Nepal APF School, Kathmandu</h4>
-                <p class="education-description">
-                    Completed basic schooling with distinction, developing foundational knowledge in science and technology.
-                </p>
-            </div>
-        </div>
-    </div>
-</section>
-
-    <!-- Skills Section -->
-    <section id="services" class="services">
-        <div class="container">
-            <div class="section-title">
-                <h2>My Skills</h2>
-                <p>What I'm good at</p>
-            </div>
-            <div class="services-content">
-                <div class="service">
-                    <i class="fas fa-brain"></i>
-                    <h3>AI &amp; Machine Learning</h3>
-                    <p>PyTorch, Hugging Face Transformers (DistilBERT fine-tuning), Sentence-BERT, YOLOv8 custom object detection, ByteTrack, OpenCV, EasyOCR, scikit-learn, retrieval-augmented generation (RAG), cross-encoder reranking, Groq and Ollama (hosted and local LLMs), model evaluation (mAP, QWK, precision/recall/F1).</p>
-                </div>
-                <div class="service">
-                    <i class="fas fa-server"></i>
-                    <h3>Backend &amp; APIs</h3>
-                    <p>FastAPI, Flask, PostgreSQL, MongoDB, REST API design, JWT auth, OAuth.</p>
-                </div>
-                <div class="service">
-                    <i class="fas fa-chart-line"></i>
-                    <h3>Data &amp; Analysis</h3>
-                    <p>Pandas, NumPy, Matplotlib, Seaborn, Plotly, Jupyter, Google Colab.</p>
-                </div>
-                <div class="service">
-                    <i class="fas fa-code"></i>
-                    <h3>Frontend &amp; Tools</h3>
-                    <p>React (Vite), JavaScript, HTML/CSS, Figma, Git, Docker, pytest, GitHub Actions, ffmpeg.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
     <!-- Portfolio Section -->
-    <section id="portfolio" class="portfolio">
+    <section id="portfolio" class="section projects">
         <div class="container">
-            <div class="section-title">
+            <div class="section-head" data-reveal>
                 <h2>My Projects</h2>
                 <p>Some of my recent work</p>
             </div>
-            <div class="portfolio-filter">
-                <button class="filter-btn active" data-filter="all">All</button>
-                <button class="filter-btn" data-filter="ai">AI &amp; ML</button>
-                <button class="filter-btn" data-filter="web">Web</button>
-                <button class="filter-btn" data-filter="data">Data</button>
-            </div>
-            <div class="portfolio-content">
+            <fieldset class="segmented" data-reveal>
+                <legend class="sr-only">Filter projects</legend>
+                <span class="segmented__thumb" aria-hidden="true"></span>
+                <label><input type="radio" name="project-filter" value="all" checked><span>All</span></label>
+                <label><input type="radio" name="project-filter" value="ai"><span>AI &amp; ML</span></label>
+                <label><input type="radio" name="project-filter" value="web"><span>Web</span></label>
+                <label><input type="radio" name="project-filter" value="data"><span>Data</span></label>
+            </fieldset>
+            <p class="sr-only" id="project-count" role="status"></p>
+            <ul class="projects-grid" role="list">
                 <!-- Projects will be loaded by JavaScript -->
+            </ul>
+        </div>
+    </section>
+
+    <!-- Highlights Section: one article per entry. Each gallery is a tabbed carousel:
+         the thumbnails are tabs (arrow keys / Home / End), the frame swipes on touch. -->
+    <section id="highlights" class="section highlights">
+        <div class="container">
+            <div class="section-head" data-reveal>
+                <h2>Highlights</h2>
+            </div>
+            <article class="highlight" aria-labelledby="hl1-title">
+                <div class="gallery" data-gallery role="region" aria-roledescription="carousel" aria-label="Hackathon photos" data-reveal>
+                    <div class="gallery__frame glass">
+                        <div class="gallery__viewport">
+                        <div class="gallery__slide is-active" id="hl1-s1" role="tabpanel" aria-roledescription="slide" aria-label="1 of 4">
+                            <img src="images/hl-futstats-2254-800.webp" srcset="images/hl-futstats-2254-640.webp 640w, images/hl-futstats-2254-800.webp 800w, images/hl-futstats-2254-1299.webp 1299w" sizes="(min-width: 1180px) 536px, (min-width: 900px) calc(50vw - 56px), calc(100vw - 56px)" width="1299" height="866" alt="Team FutStats on stage in front of the hackathon backdrop, holding the Second Runner-Up cheque and a trophy, with two event representatives on either side." decoding="async" draggable="false" loading="lazy">
+                        </div>
+                        <div class="gallery__slide" id="hl1-s2" role="tabpanel" aria-roledescription="slide" aria-label="2 of 4" aria-hidden="true">
+                            <img src="images/hl-futstats-2213-800.webp" srcset="images/hl-futstats-2213-640.webp 640w, images/hl-futstats-2213-800.webp 800w, images/hl-futstats-2213-1292.webp 1292w" sizes="(min-width: 1180px) 536px, (min-width: 900px) calc(50vw - 56px), calc(100vw - 56px)" width="1292" height="861" alt="A FutStats team member presenting into a microphone behind two laptops while two teammates stand behind." decoding="async" draggable="false" loading="lazy">
+                        </div>
+                        <div class="gallery__slide" id="hl1-s3" role="tabpanel" aria-roledescription="slide" aria-label="3 of 4" aria-hidden="true">
+                            <img src="images/hl-futstats-2244-800.webp" srcset="images/hl-futstats-2244-640.webp 640w, images/hl-futstats-2244-800.webp 800w, images/hl-futstats-2244-1400.webp 1400w" sizes="(min-width: 1180px) 536px, (min-width: 900px) calc(50vw - 56px), calc(100vw - 56px)" width="1400" height="933" alt="The three members of Team FutStats outdoors in front of the sponsor wall, pointing at their Second Runner-Up cheque." decoding="async" draggable="false" loading="lazy">
+                        </div>
+                        <div class="gallery__slide" id="hl1-s4" role="tabpanel" aria-roledescription="slide" aria-label="4 of 4" aria-hidden="true">
+                            <img src="images/hl-futstats-2212-800.webp" srcset="images/hl-futstats-2212-640.webp 640w, images/hl-futstats-2212-800.webp 800w, images/hl-futstats-2212-1317.webp 1317w" sizes="(min-width: 1180px) 536px, (min-width: 900px) calc(50vw - 56px), calc(100vw - 56px)" width="1317" height="878" alt="Three FutStats team members working together on laptops at a table during the hackathon." decoding="async" draggable="false" loading="lazy">
+                        </div>
+                        </div>
+                    </div>
+                    <div class="gallery__thumbs" role="tablist" aria-label="Choose a photo">
+                        <button class="gallery__thumb" type="button" role="tab" id="hl1-t1" aria-controls="hl1-s1" aria-selected="true" aria-label="Photo 1"><img src="images/hl-futstats-2254-240.webp" width="240" height="160" alt="" loading="lazy" decoding="async" draggable="false"></button>
+                        <button class="gallery__thumb" type="button" role="tab" id="hl1-t2" aria-controls="hl1-s2" aria-selected="false" aria-label="Photo 2" tabindex="-1"><img src="images/hl-futstats-2213-240.webp" width="240" height="160" alt="" loading="lazy" decoding="async" draggable="false"></button>
+                        <button class="gallery__thumb" type="button" role="tab" id="hl1-t3" aria-controls="hl1-s3" aria-selected="false" aria-label="Photo 3" tabindex="-1"><img src="images/hl-futstats-2244-240.webp" width="240" height="160" alt="" loading="lazy" decoding="async" draggable="false"></button>
+                        <button class="gallery__thumb" type="button" role="tab" id="hl1-t4" aria-controls="hl1-s4" aria-selected="false" aria-label="Photo 4" tabindex="-1"><img src="images/hl-futstats-2212-240.webp" width="240" height="160" alt="" loading="lazy" decoding="async" draggable="false"></button>
+                    </div>
+                </div>
+                <div class="highlight__text" data-reveal style="--i:1">
+                    <h3 class="highlight__title" id="hl1-title">2nd Runner-Up</h3>
+                    <p class="highlight__label">IIMS x Perception International Hackathon&nbsp;·&nbsp;2026</p>
+                    <p class="highlight__body">A 48-hour hackathon where my team of three built FutStats, a computer-vision system that turns raw futsal match video into tactical analytics – possession splits, positional heatmaps and pass maps. I trained the custom YOLOv8 detection model and built the tracking pipeline. We placed 2nd Runner-Up.</p>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="section skills">
+        <div class="container">
+            <div class="section-head" data-reveal>
+                <h2>My Skills</h2>
+                <p>What I'm good at</p>
+            </div>
+            <div class="skills-grid">
+                <article class="skill-group skill-group--wide glass" data-reveal style="--i:0">
+                    <div class="skill-group__head">
+                        <span class="icon-tile icon-tile--sm" aria-hidden="true"><svg class="icon"><use href="#i-cpu"/></svg></span>
+                        <h3>AI &amp; Machine Learning</h3>
+                    </div>
+                    <ul class="chips chips--skills" role="list">
+                        <li class="chip">PyTorch</li>
+                        <li class="chip">Hugging Face Transformers (DistilBERT fine-tuning)</li>
+                        <li class="chip">Sentence-BERT</li>
+                        <li class="chip">YOLOv8 custom object detection</li>
+                        <li class="chip">ByteTrack</li>
+                        <li class="chip">OpenCV</li>
+                        <li class="chip">EasyOCR</li>
+                        <li class="chip">scikit-learn</li>
+                        <li class="chip">retrieval-augmented generation (RAG)</li>
+                        <li class="chip">cross-encoder reranking</li>
+                        <li class="chip">Groq and Ollama (hosted and local LLMs)</li>
+                        <li class="chip">model evaluation (mAP, QWK, precision/recall/F1)</li>
+                    </ul>
+                </article>
+                <article class="skill-group glass" data-reveal style="--i:1">
+                    <div class="skill-group__head">
+                        <span class="icon-tile icon-tile--sm" aria-hidden="true"><svg class="icon"><use href="#i-server"/></svg></span>
+                        <h3>Backend &amp; APIs</h3>
+                    </div>
+                    <ul class="chips chips--skills" role="list">
+                        <li class="chip">FastAPI</li>
+                        <li class="chip">Flask</li>
+                        <li class="chip">PostgreSQL</li>
+                        <li class="chip">MongoDB</li>
+                        <li class="chip">REST API design</li>
+                        <li class="chip">JWT auth</li>
+                        <li class="chip">OAuth</li>
+                    </ul>
+                </article>
+                <article class="skill-group glass" data-reveal style="--i:2">
+                    <div class="skill-group__head">
+                        <span class="icon-tile icon-tile--sm" aria-hidden="true"><svg class="icon"><use href="#i-chart"/></svg></span>
+                        <h3>Data &amp; Analysis</h3>
+                    </div>
+                    <ul class="chips chips--skills" role="list">
+                        <li class="chip">Pandas</li>
+                        <li class="chip">NumPy</li>
+                        <li class="chip">Matplotlib</li>
+                        <li class="chip">Seaborn</li>
+                        <li class="chip">Plotly</li>
+                        <li class="chip">Jupyter</li>
+                        <li class="chip">Google Colab</li>
+                    </ul>
+                </article>
+                <article class="skill-group glass" data-reveal style="--i:3">
+                    <div class="skill-group__head">
+                        <span class="icon-tile icon-tile--sm" aria-hidden="true"><svg class="icon"><use href="#i-code"/></svg></span>
+                        <h3>Frontend &amp; Tools</h3>
+                    </div>
+                    <ul class="chips chips--skills" role="list">
+                        <li class="chip">React (Vite)</li>
+                        <li class="chip">JavaScript</li>
+                        <li class="chip">HTML/CSS</li>
+                        <li class="chip">Figma</li>
+                        <li class="chip">Git</li>
+                        <li class="chip">Docker</li>
+                        <li class="chip">pytest</li>
+                        <li class="chip">GitHub Actions</li>
+                        <li class="chip">ffmpeg</li>
+                    </ul>
+                </article>
             </div>
         </div>
     </section>
 
     <!-- Contact Section -->
-    <section id="contact" class="contact">
+    <section id="contact" class="section contact">
         <div class="container">
-            <div class="section-title">
-                <h2>Contact Me</h2>
-                <p>Get in touch</p>
-            </div>
-            <div class="contact-content">
-                <div class="contact-info">
-                    <div class="info-item">
-                        <i class="fas fa-map-marker-alt"></i>
-                        <div>
-                            <h3>Location</h3>
-                            <p>Kirtipur, Kathmandu, Nepal</p>
-                        </div>
+            <div class="contact-grid">
+                <div class="contact-intro">
+                    <div class="section-head section-head--display" data-reveal>
+                        <p>Get in touch</p>
+                        <h2 class="display-head"><span>Let’s</span> <span>work</span> <span>together</span></h2>
                     </div>
-                    <div class="info-item">
-                        <i class="fas fa-envelope"></i>
-                        <div>
-                            <h3>Email</h3>
-                            <p><a href="mailto:neeshanmaharjan5@gmail.com">neeshanmaharjan5@gmail.com</a></p>
-                        </div>
-                    </div>
-                    <div class="info-item">
-                        <i class="fas fa-phone"></i>
-                        <div>
-                            <h3>Phone</h3>
-                            <p>+977 9813874000</p>
-                        </div>
-                    </div>
-                    <div class="info-item">
-                        <i class="fab fa-github"></i>
-                        <div>
-                            <h3>GitHub</h3>
-                            <p>github.com/NishanMaharjan5</p>
-                        </div>
-                    </div>
+                    <ul class="contact-cards" role="list" data-reveal style="--i:1">
+                        <li>
+                            <div class="contact-card glass">
+                                <span class="icon-tile icon-tile--sm" aria-hidden="true"><svg class="icon"><use href="#i-pin"/></svg></span>
+                                <span class="contact-card__text">
+                                    <span class="contact-card__label">Location</span>
+                                    <span class="contact-card__value">Kirtipur, Kathmandu, Nepal</span>
+                                </span>
+                            </div>
+                        </li>
+                        <li>
+                            <a class="contact-card glass" href="mailto:neeshanmaharjan5@gmail.com">
+                                <span class="icon-tile icon-tile--sm" aria-hidden="true"><svg class="icon"><use href="#i-mail"/></svg></span>
+                                <span class="contact-card__text">
+                                    <span class="contact-card__label">Email</span>
+                                    <span class="contact-card__value">neeshanmaharjan5<wbr>@gmail.com</span>
+                                </span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="contact-card glass" href="https://github.com/NishanMaharjan5">
+                                <span class="icon-tile icon-tile--sm" aria-hidden="true"><svg class="icon"><use href="#i-github"/></svg></span>
+                                <span class="contact-card__text">
+                                    <span class="contact-card__label">GitHub</span>
+                                    <span class="contact-card__value">github.com/<wbr>NishanMaharjan5</span>
+                                </span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="contact-card glass" href="https://www.linkedin.com/in/nishan-maharjan-b92a3b31a/">
+                                <span class="icon-tile icon-tile--sm" aria-hidden="true"><svg class="icon"><use href="#i-linkedin"/></svg></span>
+                                <span class="contact-card__text">
+                                    <span class="contact-card__label">LinkedIn</span>
+                                    <span class="contact-card__value">linkedin.com/in/<wbr><span class="contact-card__id">nishan-maharjan-b92a3b31a</span></span>
+                                </span>
+                            </a>
+                        </li>
+                    </ul>
                 </div>
-                <form name='submit-to-google-sheet' class="contact-form" id="contactForm">
-                    <input type="text" name="Name" placeholder="Your Name" required>
-                    <input type="email" name="Email" placeholder="Your Email" required>
-                    <textarea name="Message" rows="6" placeholder="Your Message" required></textarea>
-                    <button type="submit" class="btn">Send Message</button>
-                    <p class="contact-direct">Or email me directly at
-                        <a href="mailto:neeshanmaharjan5@gmail.com">neeshanmaharjan5@gmail.com</a>
-                    </p>
-                </form>
-                <span id="form-messages"></span>
+                <div class="contact-panel glass" data-reveal style="--i:2">
+                    <form name='submit-to-google-sheet' class="contact-form" id="contactForm">
+                        <div class="field">
+                            <label for="cf-name">Name</label>
+                            <input id="cf-name" type="text" name="Name" placeholder="Your Name" autocomplete="name" required>
+                        </div>
+                        <div class="field">
+                            <label for="cf-email">Email</label>
+                            <input id="cf-email" type="email" name="Email" placeholder="Your Email" autocomplete="email" required>
+                        </div>
+                        <div class="field field--grow">
+                            <label for="cf-message">Message</label>
+                            <textarea id="cf-message" name="Message" rows="6" placeholder="Your Message" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn--primary">
+                            Send Message
+                            <svg class="icon" aria-hidden="true"><use href="#i-send"/></svg>
+                        </button>
+                        <p class="contact-direct">Or email me directly at
+                            <a href="mailto:neeshanmaharjan5@gmail.com">neeshanmaharjan5@gmail.com</a>
+                        </p>
+                    </form>
+                    <span id="form-messages" role="status"></span>
+                </div>
             </div>
         </div>
     </section>
 
+    </main>
+
     <!-- Footer -->
-    <footer>
+    <footer class="site-footer">
         <div class="container">
-            <p>&copy; 2024 Nishan Maharjan. All rights reserved.</p>
-            <div class="social">
-                <a href="https://github.com/NishanMaharjan5"><i class="fab fa-github"></i></a>
-                <a href="https://www.linkedin.com/in/nishan-maharjan-b92a3b31a/"><i class="fab fa-linkedin"></i></a>
-                <a href="https://www.instagram.com/neeshanx/"><i class="fab fa-instagram"></i></a>
+            <div class="site-footer__bar glass">
+                <p>&copy; 2024 Nishan Maharjan. All rights reserved.</p>
+                <div class="social">
+                    <a class="icon-btn" href="https://github.com/NishanMaharjan5" aria-label="GitHub"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg></a>
+                    <a class="icon-btn" href="https://www.linkedin.com/in/nishan-maharjan-b92a3b31a/" aria-label="LinkedIn"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg></a>
+                    <a class="icon-btn" href="https://www.instagram.com/neeshanx/" aria-label="Instagram"><svg class="icon" aria-hidden="true"><use href="#i-instagram"/></svg></a>
+                </div>
             </div>
         </div>
     </footer>
 
-    <script src="script.js?v=20261210"></script>
+    <!-- Project detail sheet: bottom sheet on phones, centred panel on wider screens -->
+    <dialog class="sheet" id="project-sheet" aria-labelledby="sheet-title">
+        <div class="sheet__panel">
+            <div class="sheet__head">
+                <span class="sheet__grabber" aria-hidden="true"></span>
+                <div class="sheet__head-row">
+                    <span class="icon-tile" aria-hidden="true"><svg class="icon"><use href="#i-messages"/></svg></span>
+                    <ul class="tags" role="list"></ul>
+                    <button class="icon-btn sheet__close" type="button" aria-label="Close">
+                        <svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>
+                    </button>
+                </div>
+            </div>
+            <div class="sheet__body">
+                <h2 class="sheet__title" id="sheet-title"></h2>
+                <ul class="stats stats--lg" role="list"></ul>
+                <p class="sheet__desc"></p>
+                <h3 class="sheet__label">Stack</h3>
+                <ul class="chips" role="list"></ul>
+                <p class="sheet__note"></p>
+            </div>
+            <!-- Action bar pinned to the bottom of the sheet -->
+            <div class="sheet__actions"></div>
+        </div>
+    </dialog>
+
+    <script src="script.js?v=20261211-r14"></script>
     <script>
         const scriptURL = 'https://script.google.com/macros/s/AKfycbyQbGZ1AMf5KpxF1k7mdGsO6mwrZRvnwEXL1oGBTrKVOgUoTHO1DJIQaNm0lOC00dau3A/exec'
         const form = document.forms['submit-to-google-sheet']
