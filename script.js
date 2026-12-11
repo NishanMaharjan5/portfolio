@@ -109,8 +109,6 @@ const spring = (() => {
 // ---------- Theme ----------
 function initTheme() {
     const btn = document.querySelector(".theme-toggle");
-    // Option A (light only): the head script locked the theme; the toggle is not needed.
-    if (root.classList.contains("theme-locked")) { btn.remove(); return; }
     const meta = document.querySelector('meta[name="theme-color"]');
     const sync = () => {
         const dark = root.dataset.theme === "dark";

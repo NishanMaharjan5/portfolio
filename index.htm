@@ -6,15 +6,13 @@
     <title>Nishan Maharjan | Portfolio</title>
     <meta name="theme-color" content="#F9F2E4">
     <!-- Theme + motion preference applied before first paint (no flash of the wrong theme).
-         LIGHT_ONLY = true  -> option A: cream light theme only, no theme toggle.
-         LIGHT_ONLY = false -> option B: light by default, dark (#1A1512) via the toggle or the OS setting. -->
+         Light by default, dark (#1A1512) via the toggle or the OS setting. -->
     <script>
         (function (r) {
-            var LIGHT_ONLY = false, t, m;
+            var t, m;
             try { t = localStorage.getItem('theme'); m = localStorage.getItem('motion'); } catch (e) {}
             r.classList.add('js');
             if (m === 'paused') r.classList.add('motion-paused');
-            if (LIGHT_ONLY) { r.classList.add('theme-locked'); t = 'light'; }
             r.setAttribute('data-theme', t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
         })(document.documentElement);
     </script>
@@ -25,7 +23,7 @@
     <noscript>
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&family=JetBrains+Mono:wght@400..600&display=swap">
     </noscript>
-    <link rel="stylesheet" href="style.css?v=20261210-r7">
+    <link rel="stylesheet" href="style.css?v=20261211-r10">
 </head>
 <body>
     <!-- Icon sprite (Lucide-style strokes) -->
@@ -133,7 +131,7 @@
 
     <!-- Home Section -->
     <section id="home" class="hero">
-        <div class="container hero__grid">
+        <div class="container">
             <div class="hero__copy">
                 <p class="hero__eyebrow" data-rise style="--i:0">Hello, I'm</p>
                 <h1 class="hero__name" data-rise style="--i:1">Nishan <span>Maharjan</span></h1>
@@ -167,12 +165,6 @@
                     <li><a class="icon-btn" href="mailto:neeshanmaharjan5@gmail.com" aria-label="Email"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></a></li>
                 </ul>
             </div>
-            <!-- Photo, option B: the full photo at its own 3:4 ratio in a rounded frame. -->
-            <figure class="hero__photo hero__photo--framed">
-                <div class="photo-stage">
-                    <img src="images/hero-full-760.webp?v=20261210-r7" srcset="images/hero-full-480.webp?v=20261210-r7 480w, images/hero-full-760.webp?v=20261210-r7 760w" sizes="(min-width: 900px) 380px, min(calc(100vw - 40px), 340px)" alt="Nishan Maharjan" width="760" height="1013" fetchpriority="high" decoding="async">
-                </div>
-            </figure>
         </div>
     </section>
 
@@ -306,35 +298,52 @@
     <!-- Contact Section -->
     <section id="contact" class="section contact">
         <div class="container">
-            <div class="section-head" data-reveal>
-                <h2>Contact Me</h2>
-                <p>Get in touch</p>
-            </div>
             <div class="contact-grid">
-                <ul class="contact-list glass" role="list" data-reveal style="--i:0">
-                    <li class="contact-item">
-                        <span class="icon-tile icon-tile--sm" aria-hidden="true"><svg class="icon"><use href="#i-pin"/></svg></span>
-                        <div>
-                            <h3>Location</h3>
-                            <p>Kirtipur, Kathmandu, Nepal</p>
-                        </div>
-                    </li>
-                    <li class="contact-item">
-                        <span class="icon-tile icon-tile--sm" aria-hidden="true"><svg class="icon"><use href="#i-mail"/></svg></span>
-                        <div>
-                            <h3>Email</h3>
-                            <p><a href="mailto:neeshanmaharjan5@gmail.com">neeshanmaharjan5@gmail.com</a></p>
-                        </div>
-                    </li>
-                    <li class="contact-item">
-                        <span class="icon-tile icon-tile--sm" aria-hidden="true"><svg class="icon"><use href="#i-github"/></svg></span>
-                        <div>
-                            <h3>GitHub</h3>
-                            <p>github.com/NishanMaharjan5</p>
-                        </div>
-                    </li>
-                </ul>
-                <div class="contact-panel glass" data-reveal style="--i:1">
+                <div class="contact-intro">
+                    <div class="section-head section-head--display" data-reveal>
+                        <p>Get in touch</p>
+                        <h2 class="display-head"><span>Let’s</span> <span>work</span> <span>together</span></h2>
+                    </div>
+                    <ul class="contact-cards" role="list" data-reveal style="--i:1">
+                        <li>
+                            <div class="contact-card glass">
+                                <span class="icon-tile icon-tile--sm" aria-hidden="true"><svg class="icon"><use href="#i-pin"/></svg></span>
+                                <span class="contact-card__text">
+                                    <span class="contact-card__label">Location</span>
+                                    <span class="contact-card__value">Kirtipur, Kathmandu, Nepal</span>
+                                </span>
+                            </div>
+                        </li>
+                        <li>
+                            <a class="contact-card glass" href="mailto:neeshanmaharjan5@gmail.com">
+                                <span class="icon-tile icon-tile--sm" aria-hidden="true"><svg class="icon"><use href="#i-mail"/></svg></span>
+                                <span class="contact-card__text">
+                                    <span class="contact-card__label">Email</span>
+                                    <span class="contact-card__value">neeshanmaharjan5<wbr>@gmail.com</span>
+                                </span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="contact-card glass" href="https://github.com/NishanMaharjan5">
+                                <span class="icon-tile icon-tile--sm" aria-hidden="true"><svg class="icon"><use href="#i-github"/></svg></span>
+                                <span class="contact-card__text">
+                                    <span class="contact-card__label">GitHub</span>
+                                    <span class="contact-card__value">github.com/<wbr>NishanMaharjan5</span>
+                                </span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="contact-card glass" href="https://www.linkedin.com/in/nishan-maharjan-b92a3b31a/">
+                                <span class="icon-tile icon-tile--sm" aria-hidden="true"><svg class="icon"><use href="#i-linkedin"/></svg></span>
+                                <span class="contact-card__text">
+                                    <span class="contact-card__label">LinkedIn</span>
+                                    <span class="contact-card__value">linkedin.com/in/<wbr><span class="contact-card__id">nishan-maharjan-b92a3b31a</span></span>
+                                </span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="contact-panel glass" data-reveal style="--i:2">
                     <form name='submit-to-google-sheet' class="contact-form" id="contactForm">
                         <div class="field">
                             <label for="cf-name">Name</label>
@@ -344,7 +353,7 @@
                             <label for="cf-email">Email</label>
                             <input id="cf-email" type="email" name="Email" placeholder="Your Email" autocomplete="email" required>
                         </div>
-                        <div class="field">
+                        <div class="field field--grow">
                             <label for="cf-message">Message</label>
                             <textarea id="cf-message" name="Message" rows="6" placeholder="Your Message" required></textarea>
                         </div>
@@ -404,7 +413,7 @@
         </div>
     </dialog>
 
-    <script src="script.js?v=20261210-r7"></script>
+    <script src="script.js?v=20261211-r10"></script>
     <script>
         const scriptURL = 'https://script.google.com/macros/s/AKfycbyQbGZ1AMf5KpxF1k7mdGsO6mwrZRvnwEXL1oGBTrKVOgUoTHO1DJIQaNm0lOC00dau3A/exec'
         const form = document.forms['submit-to-google-sheet']

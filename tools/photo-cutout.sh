@@ -1,15 +1,15 @@
 #!/bin/sh
-# Regenerates the hero photo cut-out used by index.htm:
+# Makes a background-removed cut-out of a photo:
 #   images/photo-cutout-300.webp, -480.webp and -720.webp
 #
-#   tools/photo-cutout.sh                      # from images/photo.jpg
-#   tools/photo-cutout.sh path/to/new-photo.jpg
+#   tools/photo-cutout.sh path/to/photo.jpg
 #
-# The source photo is never modified. Best results: a head-and-shoulders portrait
-# around 6:7 (e.g. 720x840) with the shoulders reaching the bottom edge, on a plain wall.
-# It also updates the ?v= on the image links in index.htm, so the new photo is not
-# served from an old cache. If the face lands differently in the small round phone avatar, adjust
-# --avatar-zoom / --avatar-y on .photo-stage in style.css.
+# The hero currently has no photo. To add one back, run this, then put an <img> using those
+# files (with srcset and width/height) inside the hero. The source photo is never modified.
+# Best results: a head-and-shoulders portrait with the shoulders reaching the bottom edge,
+# on a plain wall. The output keeps the source's full frame, so crop the photo to the
+# head and shoulders first. If index.htm already links the files, their ?v= stamp is
+# updated so the new photo is not served from an old cache.
 #
 # Background removal (set ENGINE=vision or ENGINE=rembg to choose):
 #   vision  macOS 14+ on-device subject lifting, tools/lift-subject.swift (default on a Mac)
@@ -19,7 +19,8 @@
 set -eu
 cd "$(dirname "$0")/.."
 
-src="${1:-images/photo.jpg}"
+[ $# -ge 1 ] || { echo "Usage: tools/photo-cutout.sh path/to/photo.jpg" >&2; exit 1; }
+src="$1"
 [ -f "$src" ] || { echo "No such photo: $src" >&2; exit 1; }
 command -v cwebp >/dev/null 2>&1 || { echo "cwebp not found: brew install webp" >&2; exit 1; }
 
@@ -46,6 +47,7 @@ case "$engine" in
         ;;
 esac
 
+mkdir -p images
 for w in 300 480 720; do
     cwebp -quiet -q 82 -alpha_q 90 -m 6 -sharp_yuv -resize "$w" 0 "$tmp/cutout.png" -o "images/photo-cutout-$w.webp"
     echo "wrote images/photo-cutout-$w.webp"
