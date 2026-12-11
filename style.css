@@ -840,26 +840,22 @@ html:not(.js) .motion-toggle { display: none; }
    and combined. Filters live in the sprite; values differ per theme.
    hero--fx-tone     softened tonal range: blacks lifted and whites eased slightly (a 40%-strength
                      version of a full match to the page; the full one greyed the photo)
-   hero--fx-duo      low-strength duotone, shadows toward dark brown, highlights toward cream
    hero--fx-contact  a soft contact shadow at the bottom edge, replacing the drop shadow
    hero--fx-curve    the backdrop's bottom-right sheet passes in front of the figure's lower part
    hero--fx-feather  a 1px feather on the alpha edge */
 :root {
     --fx-tone-url: url(#fx-tone-light);
-    --fx-duo-url: url(#fx-duo-light);
     --figure-contact: rgba(74, 58, 52, 0.42);
 }
 [data-theme="dark"] {
     --fx-tone-url: url(#fx-tone-dark);
-    --fx-duo-url: url(#fx-duo-dark);
     --figure-contact: rgba(0, 0, 0, 0.75);
 }
 .hero__front { display: none; }
 @media (min-width: 1024px) {
     .hero--fx-tone .hero__figure img { --fx-tone: var(--fx-tone-url); }
-    .hero--fx-duo .hero__figure img { --fx-duo: var(--fx-duo-url); }
     .hero--fx-feather .hero__figure img { --fx-feather: url(#fx-feather); }
-    .hero__figure img { filter: var(--fx-tone,) var(--fx-duo,) var(--fx-feather,); }
+    .hero__figure img { filter: var(--fx-tone,) var(--fx-feather,); }
 
     .hero--fx-contact .hero__figure { filter: none; isolation: isolate; }
     .hero--fx-contact .hero__figure::before {
