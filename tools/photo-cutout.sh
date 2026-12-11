@@ -4,8 +4,8 @@
 #
 #   tools/photo-cutout.sh path/to/photo.jpg
 #
-# The hero currently has no photo. To add one back, run this, then put an <img> using those
-# files (with srcset and width/height) inside the hero. The source photo is never modified.
+# The hero figure (images/hero-figure-*.webp) is a tighter, edge-cleaned export made from
+# this cut-out; see the hero__figure markup in index.htm. The source photo is never modified.
 # Best results: a head-and-shoulders portrait with the shoulders reaching the bottom edge,
 # on a plain wall. The output keeps the source's full frame, so crop the photo to the
 # head and shoulders first. If index.htm already links the files, their ?v= stamp is

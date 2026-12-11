@@ -159,7 +159,7 @@
     --selection: rgba(208, 174, 146, 0.55);
 }
 
-/* ---------- 2b. Semantic tokens: dark (option B), creams on #1A1512 ---------- */
+/* ---------- 2b. Semantic tokens: dark, creams on #1A1512 ---------- */
 [data-theme="dark"] {
     color-scheme: dark;
     --color-background: #1A1512;
@@ -424,6 +424,8 @@ main:focus { outline: none; }
     transition: opacity var(--dur-fast) var(--ease-spring);
 }
 .btn:active { scale: 0.96; }
+.btn:active::before { opacity: 1; }  /* the sheen doubles as the pressed fill */
+.btn--glass:active { background-color: var(--glass-chip-hover); }
 .btn .icon { transition: translate var(--dur-base) var(--ease-spring); }
 
 .btn--glass {
@@ -452,7 +454,7 @@ main:focus { outline: none; }
     box-shadow: inset 0 1px 0 var(--color-highlight);
     transition: scale var(--dur-press) var(--ease-spring), background-color var(--dur-fast) var(--ease-spring);
 }
-.icon-btn:active { scale: 0.9; }
+.icon-btn:active { scale: 0.9; background-color: var(--glass-chip-hover); }
 @media (hover: hover) {
     .icon-btn:hover { background-color: var(--glass-chip-hover); }
 }
@@ -545,6 +547,7 @@ main:focus { outline: none; }
     font-weight: 700;
     font-size: var(--text-lg);
     letter-spacing: -0.02em;
+    transition: background-color var(--dur-fast) var(--ease-spring), scale var(--dur-press) var(--ease-spring);
 }
 
 .nav__links a {
@@ -558,7 +561,7 @@ main:focus { outline: none; }
     color: var(--color-foreground);
     font-size: 0.9375rem;
     font-weight: 500;
-    transition: background-color var(--dur-fast) var(--ease-spring);
+    transition: background-color var(--dur-fast) var(--ease-spring), scale var(--dur-press) var(--ease-spring);
 }
 @media (hover: hover) {
     .nav__links a:not([aria-current]):hover { background: var(--glass-chip-hover); }
@@ -602,6 +605,15 @@ main:focus { outline: none; }
 .nav__menu-btn .icon--close,
 .nav.is-open .nav__menu-btn .icon--menu { display: none; }
 .nav.is-open .nav__menu-btn .icon--close { display: block; }
+
+/* Press feedback. Touch screens have no hover, so a tap is confirmed by a brief dip in
+   scale and a shift of the fill while the finger is down (script.js adds the touch
+   listener iOS Safari needs before it applies :active). */
+.nav__links a:active,
+.nav__brand:active { scale: 0.96; }
+.nav__links a:not([aria-current]):active,
+.nav__brand:active,
+.nav__actions .icon-btn:active { background: var(--glass-chip-hover); }
 
 /* Mobile/tablet: links live in a glass dropdown under the pill */
 @media (max-width: 859.98px) {
@@ -740,9 +752,12 @@ html:not(.js) .motion-toggle { display: none; }
 
 .hero__intro {
     margin-top: var(--space-4);
+    max-width: 40ch;
     font-size: var(--text-lg);
     font-weight: 500;
+    line-height: 1.5;
     color: var(--color-muted-foreground);
+    text-wrap: balance;
 }
 
 .hero__actions {
@@ -758,6 +773,68 @@ html:not(.js) .motion-toggle { display: none; }
     margin-top: var(--space-6);
 }
 
+/* Hero portrait: the cut-out stands on the right, its feet below the hero's bottom edge, which
+   crops it. Its box runs from just under the nav to past the bottom edge; the image fills that
+   height but is never wider than the room left beside the text column (the name is the widest
+   line, ~7.5em of the display size in either font), so it cannot reach the copy at any width. */
+:root { --figure-shadow: rgba(74, 58, 52, 0.22); }
+[data-theme="dark"] { --figure-shadow: rgba(0, 0, 0, 0.55); }
+.hero { position: relative; overflow: clip; }
+.hero__figure {  /* the shadow sits on the wrapper: a mask on the img would trim it to the img's box */
+    display: none;
+    margin: 0;
+    pointer-events: none;
+    filter: drop-shadow(0 18px 26px var(--figure-shadow));
+}
+.hero__figure img {
+    -webkit-mask-image: linear-gradient(180deg, #000 88%, transparent);  /* softens the crop line */
+    mask-image: linear-gradient(180deg, #000 88%, transparent);
+    user-select: none;
+    -webkit-user-select: none;
+}
+@media (min-width: 1024px) {
+    .hero {
+        --hero-copy-w: max(calc(var(--text-display) * 7.6), 470px);
+        --hero-gap: clamp(40px, 5vw, 72px);
+        --figure-bleed: 56px;
+    }
+    .hero__figure {
+        display: block;
+        position: absolute;
+        top: calc(var(--nav-top) + var(--nav-h) + 44px);  /* head clear of the nav */
+        bottom: calc(-1 * var(--figure-bleed));
+        right: max(var(--gutter), (100% - var(--container)) / 2);
+    }
+    .hero__figure img {
+        height: 100%;
+        width: auto;
+        max-width: calc(min(100vw - 2 * var(--gutter), var(--container)) - var(--hero-copy-w) - var(--hero-gap));
+        object-fit: contain;
+        object-position: 100% 100%;
+    }
+}
+/* Option 3 for narrow screens (not in use; add hero--figure-behind to #home to turn it on):
+   below 1024px the figure stands bottom-right behind the copy, faded. The intro switches from
+   the muted colour to the main text colour: on cream the muted colour has no contrast to spare
+   (it fails AA over the figure even at 5% opacity), the main colour keeps AA at these opacities.
+   Off by default, where the figure stays hidden and lazy, so phones never download it. When
+   turning it on, also drop loading="lazy" from the figure img: it becomes the phone's LCP. */
+:root { --figure-behind-opacity: 0.2; }
+[data-theme="dark"] { --figure-behind-opacity: 0.3; }
+@media (max-width: 1023.98px) {
+    .hero--figure-behind > .container { position: relative; z-index: 1; }
+    .hero--figure-behind .hero__figure {
+        display: block;
+        position: absolute;
+        right: calc(var(--gutter) * -0.5);
+        bottom: 0;
+        height: 62%;
+        z-index: 0;
+        opacity: var(--figure-behind-opacity);
+    }
+    .hero--figure-behind .hero__figure img { height: 100%; width: auto; }
+    .hero--figure-behind .hero__intro { color: var(--color-foreground); }
+}
 /* Hero entrance moves but never hides: text paints on the first frame (no opacity fade delaying LCP). */
 [data-rise] { animation: rise var(--dur-slow) var(--ease-spring) both; animation-delay: calc(var(--i, 0) * var(--stagger)); }
 @keyframes rise { from { transform: translateY(12px); } }
@@ -1342,7 +1419,8 @@ html { view-transition-name: none; }
         box-shadow var(--dur-base) var(--ease-spring);
 }
 .contact-card__text { display: grid; gap: 2px; min-width: 0; }
-.contact-card__label {
+.contact-card__label,
+.highlight__label {
     font-family: var(--font-mono);
     font-size: var(--text-xs);
     font-weight: 600;
@@ -1424,6 +1502,67 @@ a.contact-card:active { scale: 0.985; }
     .site-footer__bar { flex-direction: column; padding: var(--space-5); border-radius: var(--radius-lg); text-align: center; }
 }
 
+/* Highlights: gallery (left) beside the entry text (right); stacked on phones, image first. */
+.highlight {
+    display: grid;
+    gap: clamp(24px, 4vw, 56px);
+    align-items: center;
+}
+.highlight > * { min-width: 0; }
+@media (min-width: 900px) {
+    .highlight { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.highlight__title {
+    font-size: var(--text-2xl);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+}
+.highlight__label { margin-top: var(--space-2); }
+.highlight__body { margin-top: var(--space-4); max-width: 60ch; color: var(--color-muted-foreground); }
+
+.gallery__frame { padding: 8px; }
+.gallery__viewport {
+    position: relative;
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
+    border-radius: calc(var(--radius-lg) - 8px);
+    background: var(--glass-chip);  /* shows only while a photo loads */
+    touch-action: pan-y;            /* vertical scroll passes through; horizontal swipes change photo */
+}
+.gallery__slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity var(--dur-slow) ease;
+}
+.gallery__slide.is-active { opacity: 1; }
+.gallery__slide img { width: 100%; height: 100%; object-fit: cover; user-select: none; -webkit-user-select: none; }
+
+.gallery__thumbs {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-3);
+    margin-top: var(--space-3);
+}
+html:not(.js) .gallery__thumbs { display: none; } /* without JS only the first photo shows */
+.gallery__thumb {
+    aspect-ratio: 3 / 2;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    border-radius: 14px;
+    background: var(--glass-chip);
+    box-shadow: 0 0 0 1px var(--color-border);
+    opacity: 0.6;
+    cursor: pointer;
+    transition: opacity var(--dur-fast) ease, box-shadow var(--dur-fast) ease, scale var(--dur-press) var(--ease-spring);
+}
+.gallery__thumb img { width: 100%; height: 100%; object-fit: cover; }
+.gallery__thumb[aria-selected="true"] { opacity: 1; box-shadow: 0 0 0 2px var(--color-foreground); }
+@media (hover: hover) { .gallery__thumb:hover { opacity: 1; } }
+.gallery__thumb:active { scale: 0.96; }
+
 /* ---------- 15. Forced colours ---------- */
 @media (forced-colors: active) {
     .glass, .btn, .icon-btn, .tag, .chip, .stat, .nav::before, .nav__track::before, .sheet__panel, .motion-toggle,
@@ -1434,6 +1573,8 @@ a.contact-card:active { scale: 0.985; }
     .nav::after, .nav__track::after, .nav__indicator::after, .nav__links a[aria-current]::after { display: none; }
     .hero__name span { color: CanvasText; background: none; }
     .backdrop { display: none; }
+    .gallery__thumb { border: 1px solid CanvasText; }
+    .gallery__thumb[aria-selected="true"] { outline: 3px solid Highlight; outline-offset: 2px; }
 }
 
 /* ---------- 16. Reduced motion: no movement, final states only ---------- */

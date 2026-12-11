@@ -426,6 +426,47 @@ function initSheet() {
 }
 
 // ---------- Scroll reveal (+ count-up when a card arrives) ----------
+// Highlights galleries: thumbnails are tabs. Click, arrow keys (Home/End) or a horizontal
+// swipe on the photo switches the slide; the CSS crossfades between them.
+function initGalleries() {
+    document.querySelectorAll("[data-gallery]").forEach(gallery => {
+        const tabs = [...gallery.querySelectorAll('[role="tab"]')];
+        const slides = tabs.map(t => document.getElementById(t.getAttribute("aria-controls")));
+        const viewport = gallery.querySelector(".gallery__viewport");
+        let index = Math.max(0, tabs.findIndex(t => t.getAttribute("aria-selected") === "true"));
+
+        const show = (i, focus = false) => {
+            index = (i + tabs.length) % tabs.length;
+            tabs.forEach((tab, k) => {
+                const on = k === index;
+                tab.setAttribute("aria-selected", String(on));
+                tab.tabIndex = on ? 0 : -1;
+                slides[k].classList.toggle("is-active", on);
+                if (on) slides[k].removeAttribute("aria-hidden"); else slides[k].setAttribute("aria-hidden", "true");
+            });
+            if (focus) tabs[index].focus();
+        };
+
+        tabs.forEach((tab, k) => tab.addEventListener("click", () => show(k)));
+        gallery.querySelector('[role="tablist"]').addEventListener("keydown", e => {
+            const to = { ArrowRight: index + 1, ArrowDown: index + 1, ArrowLeft: index - 1, ArrowUp: index - 1, Home: 0, End: tabs.length - 1 }[e.key];
+            if (to === undefined) return;
+            e.preventDefault();
+            show(to, true);
+        });
+
+        let start = null;
+        viewport.addEventListener("pointerdown", e => { if (e.isPrimary) start = { x: e.clientX, y: e.clientY }; });
+        viewport.addEventListener("pointercancel", () => { start = null; });
+        viewport.addEventListener("pointerup", e => {
+            if (!start) return;
+            const dx = e.clientX - start.x, dy = e.clientY - start.y;
+            start = null;
+            if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2) show(index + (dx < 0 ? 1 : -1));
+        });
+    });
+}
+
 function initReveal() {
     const els = document.querySelectorAll("[data-reveal]");
     const arrive = el => {
@@ -442,9 +483,13 @@ function initReveal() {
 }
 
 // script.js loads at the end of <body>, so the DOM is ready.
+// iOS Safari only shows :active (press) styles once the page listens for touches.
+document.addEventListener("touchstart", () => {}, { passive: true });
+
 initTheme();
 initNav();
 initRoles();
 renderProjects(initSheet());
 initFilter();
+initGalleries();
 initReveal();

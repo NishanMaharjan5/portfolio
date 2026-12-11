@@ -23,7 +23,7 @@
     <noscript>
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&family=JetBrains+Mono:wght@400..600&display=swap">
     </noscript>
-    <link rel="stylesheet" href="style.css?v=20261211-r10">
+    <link rel="stylesheet" href="style.css?v=20261211-r18">
 </head>
 <body>
     <!-- Icon sprite (Lucide-style strokes) -->
@@ -107,12 +107,13 @@
                 <ul class="nav__links">
                     <li><a href="#about">About</a></li>
                     <li><a href="#portfolio">Projects</a></li>
-                    <li><a href="#services">Skills</a></li>
+                    <li><a href="#highlights">Highlights</a></li>
+                    <li><a href="#skills">Skills</a></li>
                     <li><a href="#contact">Contact</a></li>
                 </ul>
             </div>
             <div class="nav__actions">
-                <a class="icon-btn" href="files/Nishan-Maharjan-CV.pdf?v=20261210d" download="Nishan-Maharjan-CV.pdf" aria-label="Download CV" title="Download CV">
+                <a class="icon-btn" href="files/Nishan-Maharjan-CV.pdf?v=20261211a" download="Nishan-Maharjan-CV.pdf" aria-label="Download CV" title="Download CV">
                     <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
                 </a>
                 <button class="icon-btn theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false">
@@ -148,13 +149,13 @@
                     </span>
                 </p>
                 <p class="hero__tagline" data-rise style="--i:3">Final-year CS student building end-to-end AI systems.</p>
-                <p class="hero__intro" data-rise style="--i:4">Computer Vision · NLP · RAG</p>
+                <p class="hero__intro" data-rise style="--i:4">Computer vision, NLP, LLM applications and retrieval-augmented generation, and the full stack around them.</p>
                 <div class="hero__actions" data-rise style="--i:5">
                     <a href="#portfolio" class="btn btn--primary">
                         View Projects
                         <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
                     </a>
-                    <a href="files/Nishan-Maharjan-CV.pdf?v=20261210d" class="btn btn--glass" target="_blank" rel="noopener">
+                    <a href="files/Nishan-Maharjan-CV.pdf?v=20261211a" class="btn btn--glass" target="_blank" rel="noopener">
                         <svg class="icon" aria-hidden="true"><use href="#i-file-text"/></svg>
                         View CV<span class="sr-only"> (opens in a new tab)</span>
                     </a>
@@ -166,6 +167,11 @@
                 </ul>
             </div>
         </div>
+        <!-- Portrait: background-removed cut-out on the right, anchored to the bottom of the hero
+             (which crops it). Hidden below 1024px, where there is no room beside the name. Lazy, so phones never download it. -->
+        <figure class="hero__figure">
+            <img src="images/hero-figure-400.webp" srcset="images/hero-figure-240.webp 240w, images/hero-figure-400.webp 400w, images/hero-figure-479.webp 479w" sizes="(min-width: 1024px) 400px, 240px" width="479" height="901" alt="Nishan Maharjan in a dark suit and sunglasses" loading="lazy" decoding="async" draggable="false">
+        </figure>
     </section>
 
     <!-- About Section -->
@@ -185,7 +191,7 @@
                         <div class="facts__row"><dt>Email:</dt><dd>neeshanmaharjan5@gmail.com</dd></div>
                         <div class="facts__row"><dt>Location:</dt><dd>Kirtipur, Kathmandu</dd></div>
                     </dl>
-                    <a href="files/Nishan-Maharjan-CV.pdf?v=20261210d" class="btn btn--primary" target="_blank" rel="noopener">
+                    <a href="files/Nishan-Maharjan-CV.pdf?v=20261211a" class="btn btn--primary" target="_blank" rel="noopener">
                         <svg class="icon" aria-hidden="true"><use href="#i-file-text"/></svg>
                         View CV<span class="sr-only"> (opens in a new tab)</span>
                     </a>
@@ -216,8 +222,49 @@
         </div>
     </section>
 
+    <!-- Highlights Section: one article per entry. Each gallery is a tabbed carousel:
+         the thumbnails are tabs (arrow keys / Home / End), the frame swipes on touch. -->
+    <section id="highlights" class="section highlights">
+        <div class="container">
+            <div class="section-head" data-reveal>
+                <h2>Highlights</h2>
+            </div>
+            <article class="highlight" aria-labelledby="hl1-title">
+                <div class="gallery" data-gallery role="region" aria-roledescription="carousel" aria-label="Hackathon photos" data-reveal>
+                    <div class="gallery__frame glass">
+                        <div class="gallery__viewport">
+                        <div class="gallery__slide is-active" id="hl1-s1" role="tabpanel" aria-roledescription="slide" aria-label="1 of 4">
+                            <img src="images/hl-futstats-2254-800.webp" srcset="images/hl-futstats-2254-640.webp 640w, images/hl-futstats-2254-800.webp 800w, images/hl-futstats-2254-1299.webp 1299w" sizes="(min-width: 1180px) 536px, (min-width: 900px) calc(50vw - 56px), calc(100vw - 56px)" width="1299" height="866" alt="Team FutStats on stage in front of the hackathon backdrop, holding the Second Runner-Up cheque and a trophy, with two event representatives on either side." decoding="async" draggable="false" loading="lazy">
+                        </div>
+                        <div class="gallery__slide" id="hl1-s2" role="tabpanel" aria-roledescription="slide" aria-label="2 of 4" aria-hidden="true">
+                            <img src="images/hl-futstats-2213-800.webp" srcset="images/hl-futstats-2213-640.webp 640w, images/hl-futstats-2213-800.webp 800w, images/hl-futstats-2213-1292.webp 1292w" sizes="(min-width: 1180px) 536px, (min-width: 900px) calc(50vw - 56px), calc(100vw - 56px)" width="1292" height="861" alt="A FutStats team member presenting into a microphone behind two laptops while two teammates stand behind." decoding="async" draggable="false" loading="lazy">
+                        </div>
+                        <div class="gallery__slide" id="hl1-s3" role="tabpanel" aria-roledescription="slide" aria-label="3 of 4" aria-hidden="true">
+                            <img src="images/hl-futstats-2244-800.webp" srcset="images/hl-futstats-2244-640.webp 640w, images/hl-futstats-2244-800.webp 800w, images/hl-futstats-2244-1400.webp 1400w" sizes="(min-width: 1180px) 536px, (min-width: 900px) calc(50vw - 56px), calc(100vw - 56px)" width="1400" height="933" alt="The three members of Team FutStats outdoors in front of the sponsor wall, pointing at their Second Runner-Up cheque." decoding="async" draggable="false" loading="lazy">
+                        </div>
+                        <div class="gallery__slide" id="hl1-s4" role="tabpanel" aria-roledescription="slide" aria-label="4 of 4" aria-hidden="true">
+                            <img src="images/hl-futstats-2212-800.webp" srcset="images/hl-futstats-2212-640.webp 640w, images/hl-futstats-2212-800.webp 800w, images/hl-futstats-2212-1317.webp 1317w" sizes="(min-width: 1180px) 536px, (min-width: 900px) calc(50vw - 56px), calc(100vw - 56px)" width="1317" height="878" alt="Three FutStats team members working together on laptops at a table during the hackathon." decoding="async" draggable="false" loading="lazy">
+                        </div>
+                        </div>
+                    </div>
+                    <div class="gallery__thumbs" role="tablist" aria-label="Choose a photo">
+                        <button class="gallery__thumb" type="button" role="tab" id="hl1-t1" aria-controls="hl1-s1" aria-selected="true" aria-label="Photo 1"><img src="images/hl-futstats-2254-240.webp" width="240" height="160" alt="" loading="lazy" decoding="async" draggable="false"></button>
+                        <button class="gallery__thumb" type="button" role="tab" id="hl1-t2" aria-controls="hl1-s2" aria-selected="false" aria-label="Photo 2" tabindex="-1"><img src="images/hl-futstats-2213-240.webp" width="240" height="160" alt="" loading="lazy" decoding="async" draggable="false"></button>
+                        <button class="gallery__thumb" type="button" role="tab" id="hl1-t3" aria-controls="hl1-s3" aria-selected="false" aria-label="Photo 3" tabindex="-1"><img src="images/hl-futstats-2244-240.webp" width="240" height="160" alt="" loading="lazy" decoding="async" draggable="false"></button>
+                        <button class="gallery__thumb" type="button" role="tab" id="hl1-t4" aria-controls="hl1-s4" aria-selected="false" aria-label="Photo 4" tabindex="-1"><img src="images/hl-futstats-2212-240.webp" width="240" height="160" alt="" loading="lazy" decoding="async" draggable="false"></button>
+                    </div>
+                </div>
+                <div class="highlight__text" data-reveal style="--i:1">
+                    <h3 class="highlight__title" id="hl1-title">2nd Runner-Up</h3>
+                    <p class="highlight__label">IIMS x Perception International Hackathon&nbsp;·&nbsp;2026</p>
+                    <p class="highlight__body">A 48-hour hackathon where my team of three built FutStats, a computer-vision system that turns raw futsal match video into tactical analytics – possession splits, positional heatmaps and pass maps. I trained the custom YOLOv8 detection model and built the tracking pipeline. We placed 2nd Runner-Up.</p>
+                </div>
+            </article>
+        </div>
+    </section>
+
     <!-- Skills Section -->
-    <section id="services" class="section skills">
+    <section id="skills" class="section skills">
         <div class="container">
             <div class="section-head" data-reveal>
                 <h2>My Skills</h2>
@@ -413,7 +460,7 @@
         </div>
     </dialog>
 
-    <script src="script.js?v=20261211-r10"></script>
+    <script src="script.js?v=20261211-r14"></script>
     <script>
         const scriptURL = 'https://script.google.com/macros/s/AKfycbyQbGZ1AMf5KpxF1k7mdGsO6mwrZRvnwEXL1oGBTrKVOgUoTHO1DJIQaNm0lOC00dau3A/exec'
         const form = document.forms['submit-to-google-sheet']
