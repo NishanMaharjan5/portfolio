@@ -1,0 +1,4 @@
+# GitHub Pages (Jekyll) build settings.
+# tools/ holds local image-processing scripts: kept in the repo, not published on the site.
+exclude:
+  - tools
