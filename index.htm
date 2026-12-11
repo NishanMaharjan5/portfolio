@@ -23,7 +23,7 @@
     <noscript>
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&family=JetBrains+Mono:wght@400..600&display=swap">
     </noscript>
-    <link rel="stylesheet" href="style.css?v=20261211-r18">
+    <link rel="stylesheet" href="style.css?v=20261212-r21">
 </head>
 <body>
     <!-- Icon sprite (Lucide-style strokes) -->
@@ -53,6 +53,12 @@
         <symbol id="i-cap" viewBox="0 0 24 24"><path d="M21.42 10.92a1 1 0 0 0-.02-1.84L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.83l8.57 3.91a2 2 0 0 0 1.66 0ZM22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></symbol>
         <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8m4 1.5v-11"/></symbol>
         <symbol id="i-pie" viewBox="0 0 24 24"><path d="M21 12c.55 0 1-.45.95-1A10 10 0 0 0 13 2.05c-.55-.06-1 .4-1 .95v8a1 1 0 0 0 1 1Z"/><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/></symbol>
+        <!-- Hero figure blend filters (used by the hero--fx-* classes; sRGB maths, per theme) -->
+        <filter id="fx-tone-light" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="linear" slope="0.9184" intercept="0.0548"/><feFuncG type="linear" slope="0.9184" intercept="0.0548"/><feFuncB type="linear" slope="0.9184" intercept="0.0548"/></feComponentTransfer></filter>
+        <filter id="fx-tone-dark" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="linear" slope="0.9044" intercept="0.044"/><feFuncG type="linear" slope="0.9044" intercept="0.044"/><feFuncB type="linear" slope="0.9044" intercept="0.044"/></feComponentTransfer></filter>
+        <filter id="fx-duo-light" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0 0 0 1 0"/><feComponentTransfer result="duo"><feFuncR type="table" tableValues="0.290 0.976"/><feFuncG type="table" tableValues="0.227 0.949"/><feFuncB type="table" tableValues="0.204 0.894"/></feComponentTransfer><feComposite in="duo" in2="SourceGraphic" operator="arithmetic" k2="0.3" k3="0.7"/></filter>
+        <filter id="fx-duo-dark" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0 0 0 1 0"/><feComponentTransfer result="duo"><feFuncR type="table" tableValues="0.176 0.902"/><feFuncG type="table" tableValues="0.141 0.835"/><feFuncB type="table" tableValues="0.125 0.749"/></feComponentTransfer><feComposite in="duo" in2="SourceGraphic" operator="arithmetic" k2="0.25" k3="0.75"/></filter>
+        <filter id="fx-feather" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="0.7" result="a"/><feComposite in="SourceGraphic" in2="a" operator="in"/></filter>
     </svg>
 
     <a class="skip-link" href="#main">Skip to content</a>
@@ -131,7 +137,7 @@
     <main id="main" tabindex="-1">
 
     <!-- Home Section -->
-    <section id="home" class="hero">
+    <section id="home" class="hero hero--fx-tone hero--fx-contact hero--fx-curve hero--fx-feather">
         <div class="container">
             <div class="hero__copy">
                 <p class="hero__eyebrow" data-rise style="--i:0">Hello, I'm</p>
@@ -172,6 +178,14 @@
         <figure class="hero__figure">
             <img src="images/hero-figure-400.webp" srcset="images/hero-figure-240.webp 240w, images/hero-figure-400.webp 400w, images/hero-figure-479.webp 479w" sizes="(min-width: 1024px) 400px, 240px" width="479" height="901" alt="Nishan Maharjan in a dark suit and sunglasses" loading="lazy" decoding="async" draggable="false">
         </figure>
+        <!-- hero--fx-curve: the backdrop's bottom-right sheet drawn again in front of the figure. Fixed to the
+             viewport like the backdrop, so it lines up with it exactly; the hero clips it. -->
+        <div class="hero__front" aria-hidden="true">
+            <svg class="sculpt" viewBox="0 0 1440 960" preserveAspectRatio="xMidYMid slice" focusable="false">
+                <use href="#sc-s3" fill="url(#sc-g3)"/>
+                <use class="sc-rim" href="#sc-e3" clip-path="url(#sc-c3)" filter="url(#sc-glow)"/>
+            </svg>
+        </div>
     </section>
 
     <!-- About Section -->
